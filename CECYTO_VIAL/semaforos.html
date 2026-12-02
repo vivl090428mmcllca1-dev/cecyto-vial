@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Semáforos | CECYTO VIAL</title>
+
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+    <!-- MENÚ SUPERIOR -->
+    <header class="topbar">
+
+        <a class="brand" href="index.html">
+            <img src="imagenes/cecytemlogo.png" alt="Logo CECyTEM">
+
+            <span>
+                CECYTO <b>VIAL</b>
+            </span>
+        </a>
+
+        <button class="menu-toggle" onclick="toggleMenu()">
+            ☰
+        </button>
+
+        <span class="top-note">
+            Prevención • Responsabilidad • Respeto vial
+        </span>
+
+    </header>
+
+    <!-- BARRA LATERAL -->
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main">
+
+        <!-- ENCABEZADO DE LA PÁGINA -->
+        <div class="page-heading">
+
+            <span class="eyebrow">
+                EL SEMAFORO 
+            </span>
+
+            <h1>
+                El semáforo y su <em>historia</em>
+            </h1>
+
+            <p>
+                es un dispositivo de señalización luminosa que se coloca en las intersecciones viales para regular y ordenar el tránsito de vehículos y de peatones mediante luces de colores
+            </p>
+
+        </div>
+
+        <!-- HISTORIA DEL SEMÁFORO -->
+        <section class="history-panel">
+
+            <!-- REPRESENTACIÓN DEL SEMÁFORO -->
+            <div class="traffic-light">
+
+                <div class="light red-light"></div>
+                <div class="light amber-light"></div>
+                <div class="light green-light"></div>
+
+            </div>
+
+            <div>
+
+                <h2>¿Cómo surgió?</h2>
+
+                <p>
+                    Antes de los semáforos eléctricos se utilizaron señales
+                    manuales y dispositivos mecánicos para organizar el tránsito.
+                    En 1868 se instaló en Londres un dispositivo de señales
+                    luminosas para regular el paso cerca del Parlamento;
+                    utilizaba lámparas de gas y no era igual a los semáforos
+                    modernos. Con el crecimiento de los automóviles se
+                    desarrollaron semáforos eléctricos y sistemas cada vez
+                    más seguros.
+                </p>
+
+                <p>
+                    Hoy existen semáforos para vehículos y peatones, algunos
+                    con señales sonoras o temporizadores.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- SIGNIFICADO DE LOS COLORES -->
+        <h2 class="section-title">
+            ¿Qué significa cada color?
+        </h2>
+
+        <section class="light-explanations">
+
+            <!-- LUZ ROJA -->
+            <article class="light-card light-red">
+
+                <div class="big-light red-light"></div>
+
+                <div>
+
+                    <h3>ROJO · Detención obligatoria.</h3>
+
+                    <p>
+                        Debes detenerte por completo antes de la línea de alto o del cruce peatonal.
+                        Su objetivo es evitar accidentes y permitir que los vehículos y peatones
+                        circulen de manera segura.
+                    </p>
+
+                </div>
+
+            </article>
+
+            <!-- LUZ AMARILLA -->
+            <article class="light-card light-amber">
+
+                <div class="big-light amber-light"></div>
+
+                <div>
+
+                    <h3>AMARILLO · Precaución</h3>
+
+                    <p>
+                        Si es fijo, obliga a detenerse como si fuera rojo (salvo riesgo de accidente); 
+                        si es un semáforo amarillo intermitente, indica precaución, permitiendo el paso 
+                        con atención.
+                    </p>
+
+                </div>
+
+            </article>
+
+            <!-- LUZ VERDE -->
+            <article class="light-card light-green">
+
+                <div class="big-light green-light"></div>
+
+                <div>
+
+                    <h3>VERDE · Avanza con cuidado</h3>
+
+                    <p>
+                        Puedes continuar si la vía está despejada y no hay
+                        peatones u otros usuarios que tengan prioridad.
+                        El verde autoriza a continuar, siempre que la 
+                        intersección esté libre.
+                    </p>
+
+                </div>
+
+            </article>
+
+        </section>
+
+        <!-- AVISO INFORMATIVO -->
+        <div class="notice">
+            Los tiempos y reglas específicas dependen del semáforo y de la
+            normativa local. Siempre observa el entorno.
+        </div>
+
+        <!-- PIE DE PÁGINA -->
+        <footer>
+            CECYTO VIAL · CECyTEM, Plantel Villa Victoria
+        </footer>
+
+    </main>
+
+    <!-- ARCHIVO JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>

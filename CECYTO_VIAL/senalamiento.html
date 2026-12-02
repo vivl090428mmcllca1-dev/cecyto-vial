@@ -1,0 +1,409 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Señalamiento vial | CECYTO VIAL</title>
+
+    <!-- Se conservan los estilos generales del sitio -->
+    <link rel="stylesheet" href="estilos.css">
+
+    <style>
+
+        main.vial-senales {
+            padding: 40px 5%;
+            background: linear-gradient(180deg, #edf7fa, #ffffff);
+            min-height: 100vh;
+        }
+
+        /* ENCABEZADO DEL CONTENIDO */
+
+        .vial-senales .vial-encabezado {
+            position: relative;
+            overflow: hidden;
+            max-width: 1100px;
+            margin: 0 auto 45px;
+            padding: 55px 30px;
+            text-align: center;
+            background: linear-gradient(125deg, #123b54, #176b68);
+            border-radius: 28px;
+            box-shadow: 0 15px 35px rgba(18, 59, 84, 0.18);
+        }
+
+        .vial-senales .vial-encabezado::before,
+        .vial-senales .vial-encabezado::after {
+            content: "";
+            position: absolute;
+            border: 2px solid rgba(255, 255, 255, 0.12);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .vial-senales .vial-encabezado::before {
+            width: 230px;
+            height: 230px;
+            top: -115px;
+            right: -45px;
+        }
+
+        .vial-senales .vial-encabezado::after {
+            width: 150px;
+            height: 150px;
+            bottom: -85px;
+            left: -30px;
+        }
+
+        .vial-senales .vial-etiqueta {
+            display: inline-block;
+            position: relative;
+            z-index: 1;
+            margin-bottom: 20px;
+            padding: 9px 18px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 30px;
+            color: #d1fae5;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .vial-senales .vial-encabezado h1 {
+            position: relative;
+            z-index: 1;
+            margin: 0 0 18px;
+            color: #ffffff;
+            font-size: clamp(35px, 5vw, 58px);
+            line-height: 1.15;
+            font-weight: 900;
+        }
+
+        .vial-senales .vial-encabezado h1 em {
+            color: #86efac;
+            font-style: normal;
+        }
+
+        .vial-senales .vial-encabezado p {
+            position: relative;
+            z-index: 1;
+            max-width: 690px;
+            margin: 0 auto;
+            color: #e0f2fe;
+            font-size: 16px;
+            line-height: 1.9;
+        }
+
+        /* TARJETAS */
+
+        .vial-senales .vial-tarjetas {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 27px;
+            max-width: 1150px;
+            margin: 0 auto 42px;
+            align-items: stretch;
+        }
+
+        .vial-senales .vial-tarjeta {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow: hidden;
+            min-width: 0;
+            padding: 32px 24px;
+            text-align: center;
+            text-decoration: none;
+            color: #244558;
+            background: #ffffff;
+            border: 1px solid #dce9ee;
+            border-radius: 24px;
+            box-shadow: 0 8px 25px rgba(18, 59, 84, 0.07);
+            transition: transform 0.3s ease,
+                        box-shadow 0.3s ease,
+                        border-color 0.3s ease;
+        }
+
+        .vial-senales .vial-tarjeta::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #167d73, #75c7d0);
+        }
+
+        .vial-senales .vial-tarjeta:hover {
+            transform: translateY(-9px);
+            border-color: #79bcb9;
+            box-shadow: 0 18px 35px rgba(18, 59, 84, 0.14);
+        }
+
+        /* ICONOS */
+
+        .vial-senales .vial-icono {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 125px;
+            height: 125px;
+            margin: 8px 0 25px;
+            border-radius: 30px;
+            font-size: 53px;
+            transition: transform 0.3s ease;
+        }
+
+        .vial-senales .vial-tarjeta:hover .vial-icono {
+            transform: scale(1.08) rotate(-4deg);
+        }
+
+        .vial-senales .vial-rojo {
+            background: linear-gradient(145deg, #fff1f0, #ffe0df);
+            border: 1px solid #fecaca;
+        }
+
+        .vial-senales .vial-amarillo {
+            background: linear-gradient(145deg, #fff9e8, #ffedb5);
+            border: 1px solid #f2dfa0;
+        }
+
+        .vial-senales .vial-azul {
+            background: linear-gradient(145deg, #eaf4ff, #d6e9ff);
+            border: 1px solid #bfdbfe;
+        }
+
+        /* TEXTOS DE LAS TARJETAS */
+
+        .vial-senales .vial-tarjeta h2 {
+            margin: 0 0 15px;
+            color: #123b54;
+            font-size: 24px;
+            font-weight: 850;
+        }
+
+        .vial-senales .vial-tarjeta p {
+            flex-grow: 1;
+            margin: 0 0 25px;
+            color: #607586;
+            font-size: 15px;
+            line-height: 1.9;
+        }
+
+        .vial-senales .vial-tarjeta span {
+            display: inline-block;
+            padding: 12px 20px;
+            color: #176b55;
+            background: #e5f6ee;
+            border: 1px solid #c4ead6;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 800;
+            transition: background 0.25s ease, color 0.25s ease;
+        }
+
+        .vial-senales .vial-tarjeta:hover span {
+            color: #ffffff;
+            background: #176b55;
+            border-color: #176b55;
+        }
+
+        /* AVISO DE SEGURIDAD */
+
+        .vial-senales .vial-aviso {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 25px 28px;
+            color: #244b65;
+            background: linear-gradient(110deg, #e4f2ff, #e8f8f0);
+            border: 1px solid #c8e4e7;
+            border-left: 6px solid #238477;
+            border-radius: 16px;
+            box-shadow: 0 7px 20px rgba(18, 59, 84, 0.05);
+            font-size: 15px;
+            line-height: 1.9;
+        }
+
+        .vial-senales .vial-aviso strong {
+            color: #12624f;
+        }
+
+        /* TABLET */
+
+        @media (max-width: 900px) {
+            .vial-senales .vial-tarjetas {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 20px;
+            }
+
+            .vial-senales .vial-encabezado {
+                padding: 45px 24px;
+            }
+        }
+
+        /* CELULAR */
+
+        @media (max-width: 600px) {
+            main.vial-senales {
+                padding: 25px 15px;
+            }
+
+            .vial-senales .vial-encabezado {
+                padding: 38px 20px;
+                margin-bottom: 28px;
+                border-radius: 22px;
+            }
+
+            .vial-senales .vial-encabezado h1 {
+                font-size: 35px;
+            }
+
+            .vial-senales .vial-encabezado p {
+                font-size: 14px;
+            }
+
+            .vial-senales .vial-tarjetas {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .vial-senales .vial-tarjeta {
+                padding: 28px 22px;
+            }
+
+            .vial-senales .vial-icono {
+                width: 110px;
+                height: 110px;
+                font-size: 46px;
+            }
+
+            .vial-senales .vial-aviso {
+                padding: 19px;
+                font-size: 14px;
+            }
+        }
+
+        /* ACCESIBILIDAD */
+
+        @media (prefers-reduced-motion: reduce) {
+            .vial-senales .vial-tarjeta,
+            .vial-senales .vial-icono,
+            .vial-senales .vial-tarjeta span {
+                transition: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ENCABEZADO ORIGINAL: NO MODIFICADO -->
+    <header class="topbar">
+
+        <a class="brand" href="index.html">
+            <img src="imagenes/cecytemlogo.png" alt="Logo CECyTEM">
+            <span>CECYTEM <b>Plantel, Villa Victoria</b></span>
+        </a>
+
+        <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+
+        <span class="top-note">
+            Prevención • Responsabilidad • Respeto vial
+        </span>
+
+    </header>
+
+    <!-- BARRA LATERAL ORIGINAL -->
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <!-- CONTENIDO EXCLUSIVO DE SEÑALAMIENTO -->
+    <main class="main vial-senales">
+
+        <div class="vial-encabezado">
+
+            <span class="vial-etiqueta">
+                APRENDE A IDENTIFICARLAS
+            </span>
+
+            <h1>
+                Señalamiento <em>vial</em>
+            </h1>
+
+            <p>
+                Las señales ayudan a organizar el tránsito, advertir riesgos
+                y orientar a las personas que utilizan la vía pública.
+                ¡Conócelas y aprende a circular con seguridad!
+            </p>
+
+        </div>
+
+        <section class="vial-tarjetas">
+
+            <!-- SEÑALES RESTRICTIVAS -->
+            <a class="vial-tarjeta" href="restrictivos.html">
+
+                <div class="vial-icono vial-rojo">🛑</div>
+
+                <h2>Restrictivas</h2>
+
+                <p>
+                    Indican prohibiciones, límites u obligaciones
+                    que deben respetarse para mantener el orden vial.
+                </p>
+
+                <span>Ver señales →</span>
+
+            </a>
+
+            <!-- SEÑALES PREVENTIVAS -->
+            <a class="vial-tarjeta" href="preventivos.html">
+
+                <div class="vial-icono vial-amarillo">⚠️</div>
+
+                <h2>Preventivas</h2>
+
+                <p>
+                    Advierten sobre curvas, cruces, zonas escolares
+                    y otros riesgos que pueden presentarse en el camino.
+                </p>
+
+                <span>Ver señales →</span>
+
+            </a>
+
+            <!-- SEÑALES INFORMATIVAS -->
+            <a class="vial-tarjeta" href="informativos.html">
+
+                <div class="vial-icono vial-azul">ℹ️</div>
+
+                <h2>Informativas</h2>
+
+                <p>
+                    Orientan sobre destinos, rutas, servicios
+                    y lugares de interés para llegar con seguridad.
+                </p>
+
+                <span>Ver señales →</span>
+
+            </a>
+
+        </section>
+
+        <!-- AVISO -->
+        <div class="vial-aviso">
+            <strong>Recuerda:</strong>
+            observa las señales con anticipación, respeta los límites
+            de velocidad y sigue las indicaciones de la autoridad vial.
+            ¡La seguridad de todos comienza contigo!
+        </div>
+
+    </main>
+
+    <!-- JAVASCRIPT ORIGINAL -->
+    <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Juego interactivo | CECYTO VIAL</title>
+
+    <!-- Estilos generales del sitio -->
+    <link rel="stylesheet" href="estilos.css">
+
+    <style>
+        /* CONTENIDO DEL JUEGO */
+        .memory-content {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .memory-heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .memory-heading .eyebrow {
+            color: #078b88;
+            font-weight: bold;
+            font-size: 13px;
+            letter-spacing: 2px;
+        }
+
+        .memory-heading h1 {
+            font-size: clamp(28px, 4vw, 42px);
+            margin: 10px 0;
+            color: #173b36;
+        }
+
+        .memory-heading h1 em {
+            color: #087f8c;
+            font-style: normal;
+        }
+
+        .memory-heading p {
+            color: #526b68;
+            line-height: 1.7;
+        }
+
+        /* PANTALLAS */
+        .memory-screen {
+            display: none;
+        }
+
+        .memory-screen.active {
+            display: block;
+            animation: showScreen 0.3s ease;
+        }
+
+        @keyframes showScreen {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .memory-title {
+            text-align: center;
+            font-size: 23px;
+            margin-bottom: 22px;
+            color: #173b36;
+        }
+
+        /* SELECCIÓN DE TEMAS */
+        .memory-options {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .memory-option {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 18px;
+            padding: 25px 18px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.25s;
+            box-shadow: 0 6px 18px #0000000d;
+            color: #173b36;
+            font: inherit;
+            width: 100%;
+        }
+
+        .memory-option:hover {
+            transform: translateY(-5px);
+            border-color: #0d9488;
+            box-shadow: 0 10px 25px #00000015;
+        }
+
+        .memory-option:focus-visible,
+        .difficulty-option:focus-visible {
+            outline: 3px solid #0d9488;
+            outline-offset: 3px;
+        }
+
+        .memory-icon {
+            width: 90px;
+            height: 90px;
+            margin: 0 auto 15px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+        }
+
+        .memory-option h3 {
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+
+        .memory-option p {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .topic-preventive .memory-icon {
+            background: #fef3c7;
+        }
+
+        .topic-informative .memory-icon {
+            background: #dbeafe;
+        }
+
+        .topic-restrictive .memory-icon {
+            background: #fee2e2;
+        }
+
+        /* DIFICULTADES */
+        .difficulty-options {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .difficulty-option {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 18px;
+            padding: 25px 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.25s;
+            color: #173b36;
+            font: inherit;
+        }
+
+        .difficulty-option:hover {
+            border-color: #0d9488;
+            transform: translateY(-5px);
+        }
+
+        .difficulty-emoji {
+            font-size: 42px;
+            margin-bottom: 12px;
+        }
+
+        .difficulty-option h3 {
+            font-size: 21px;
+            margin-bottom: 10px;
+        }
+
+        .difficulty-option p {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* BOTONES */
+        .memory-btn {
+            border: none;
+            border-radius: 10px;
+            padding: 12px 18px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .memory-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .memory-btn-green {
+            background: #087f5b;
+            color: white;
+        }
+
+        .memory-btn-blue {
+            background: #1769aa;
+            color: white;
+        }
+
+        .memory-btn-light {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        .memory-center {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        /* INFORMACIÓN DE LA PARTIDA */
+        .memory-stats {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            gap: 15px;
+            flex-wrap: wrap;
+            background: white;
+            border-radius: 15px;
+            padding: 18px;
+            margin-bottom: 22px;
+            box-shadow: 0 5px 15px #00000008;
+        }
+
+        .memory-stat {
+            text-align: center;
+            min-width: 75px;
+        }
+
+        .memory-stat span {
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        .memory-stat strong {
+            display: block;
+            font-size: 23px;
+            margin-top: 5px;
+            color: #087f8c;
+        }
+
+        .memory-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        /* TABLERO */
+        .memory-board {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 13px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .memory-card {
+            width: 100%;
+            height: 145px;
+            padding: 0;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            perspective: 1000px;
+        }
+
+        .memory-card:focus-visible {
+            outline: 3px solid #0d9488;
+            outline-offset: 3px;
+            border-radius: 15px;
+        }
+
+        .memory-card:disabled {
+            cursor: default;
+        }
+
+        .memory-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.45s;
+        }
+
+        .memory-card.flipped .memory-card-inner,
+        .memory-card.matched .memory-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .memory-face {
+            position: absolute;
+            inset: 0;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            overflow: hidden;
+        }
+
+        /* REVERSO DE LA TARJETA */
+        .memory-back {
+            background: linear-gradient(145deg, #075985, #064e3b);
+            border: 3px solid white;
+            color: white;
+            box-shadow: 0 5px 12px #00000015;
+        }
+
+        .memory-question {
+            font-size: 45px;
+            font-weight: bold;
+        }
+
+        .memory-back small {
+            font-size: 10px;
+            letter-spacing: 1px;
+            margin-top: 8px;
+        }
+
+        /* FRENTE DE LA TARJETA */
+        .memory-front {
+            transform: rotateY(180deg);
+            background: white;
+            border: 3px solid #cbd5e1;
+            padding: 7px;
+            text-align: center;
+        }
+
+        .memory-sign {
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 34px;
+            margin-bottom: 8px;
+        }
+
+        .memory-sign-name {
+            font-size: 11px;
+            line-height: 1.3;
+            font-weight: bold;
+            color: #173b36;
+        }
+
+        /* FORMAS DE LOS SEÑALAMIENTOS */
+        .shape-warning {
+            background: #facc15;
+            color: #111827;
+            border: 4px solid #111827;
+            border-radius: 5px;
+            transform: rotate(45deg) scale(0.78);
+        }
+
+        .shape-warning span {
+            transform: rotate(-45deg);
+        }
+
+        .shape-information {
+            background: #1769aa;
+            color: white;
+            border: 4px solid white;
+            outline: 3px solid #1769aa;
+            border-radius: 7px;
+        }
+
+        .shape-restriction {
+            background: white;
+            color: #dc2626;
+            border: 6px solid #dc2626;
+            border-radius: 50%;
+        }
+
+        .memory-card.matched .memory-front {
+            background: #dcfce7;
+            border-color: #16a34a;
+        }
+
+        /* MENSAJE DE VICTORIA */
+        .memory-win {
+            display: none;
+            margin-top: 25px;
+            padding: 25px;
+            text-align: center;
+            background: #dcfce7;
+            color: #166534;
+            border: 2px solid #86efac;
+            border-radius: 15px;
+        }
+
+        .memory-win.show {
+            display: block;
+        }
+
+        .memory-win h2 {
+            margin-bottom: 12px;
+        }
+
+        .memory-win p {
+            line-height: 1.7;
+            margin-bottom: 18px;
+        }
+
+        /* MENSAJE DE INSTRUCCIONES */
+        .memory-tip {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 12px;
+            background: #eff6ff;
+            color: #1e40af;
+            font-size: 14px;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        /* ADAPTACIÓN A CELULARES */
+        @media (max-width: 750px) {
+            .memory-options,
+            .difficulty-options {
+                grid-template-columns: 1fr;
+            }
+
+            .memory-option {
+                display: flex;
+                align-items: center;
+                gap: 18px;
+                text-align: left;
+            }
+
+            .memory-icon {
+                width: 70px;
+                height: 70px;
+                min-width: 70px;
+                font-size: 38px;
+                margin: 0;
+            }
+
+            .memory-board {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 9px;
+            }
+
+            .memory-card {
+                height: 125px;
+            }
+
+            .memory-sign {
+                width: 55px;
+                height: 55px;
+                font-size: 27px;
+            }
+
+            .memory-sign-name {
+                font-size: 10px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .memory-card {
+                height: 108px;
+            }
+
+            .memory-question {
+                font-size: 35px;
+            }
+
+            .memory-front {
+                padding: 4px;
+            }
+
+            .memory-sign {
+                width: 43px;
+                height: 43px;
+                font-size: 22px;
+                margin-bottom: 5px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ENCABEZADO ORIGINAL DEL SITIO -->
+    <header class="topbar">
+
+        <a class="brand" href="index.html">
+            <img src="imagenes/cecytemlogo.png" alt="Logo CECyTEM">
+            <span>CECYTEM  <b> Villa Victoria</b></span>
+        </a>
+
+        <!-- BOTÓN PARA MOSTRAR U OCULTAR EL MENÚ -->
+        <button class="menu-toggle"
+            type="button"
+            onclick="toggleMenu()"
+            aria-label="Abrir o cerrar el menú">
+            ☰
+        </button>
+
+        <span class="top-note">
+            Prevención • Responsabilidad • Respeto vial
+        </span>
+
+    </header>
+
+    <!-- MENÚ LATERAL GENERADO POR script.js -->
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main">
+
+        <div class="memory-content">
+
+            <!-- ENCABEZADO DEL MEMORAMA -->
+            <div class="memory-heading">
+                <span class="eyebrow">APRENDE JUGANDO</span>
+
+                <h1>
+                    Juego <em>interactivo</em>
+                </h1>
+
+                <p>
+                    Pon a prueba tu memoria y aprende a reconocer
+                    las señales de tránsito.
+                </p>
+            </div>
+
+            <!-- PANTALLA 1: SELECCIÓN DEL TEMA -->
+            <section class="memory-screen active" id="screen-topics">
+
+                <h2 class="memory-title">
+                    1. Elige un tipo de señalamiento
+                </h2>
+
+                <div class="memory-options">
+
+                    <button class="memory-option topic-preventive"
+                        type="button"
+                        onclick="selectTopic('preventivos')">
+
+                        <div class="memory-icon">⚠️</div>
+
+                        <div>
+                            <h3>Preventivos</h3>
+                            <p>
+                                Advierten sobre curvas, cruces,
+                                zonas escolares y peligros.
+                            </p>
+                        </div>
+
+                    </button>
+
+                    <button class="memory-option topic-informative"
+                        type="button"
+                        onclick="selectTopic('informativos')">
+
+                        <div class="memory-icon">ℹ️</div>
+
+                        <div>
+                            <h3>Informativos</h3>
+                            <p>
+                                Orientan sobre destinos, rutas,
+                                servicios y lugares de interés.
+                            </p>
+                        </div>
+
+                    </button>
+
+                    <button class="memory-option topic-restrictive"
+                        type="button"
+                        onclick="selectTopic('restrictivos')">
+
+                        <div class="memory-icon">🛑</div>
+
+                        <div>
+                            <h3>Restrictivos</h3>
+                            <p>
+                                Indican prohibiciones, límites
+                                y obligaciones viales.
+                            </p>
+                        </div>
+
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- PANTALLA 2: SELECCIÓN DE DIFICULTAD -->
+            <section class="memory-screen" id="screen-difficulty">
+
+                <h2 class="memory-title">
+                    2. Selecciona la dificultad
+                </h2>
+
+                <p id="selected-topic-text"
+                    style="text-align:center; margin-bottom:22px;">
+                </p>
+
+                <div class="difficulty-options">
+
+                    <button class="difficulty-option"
+                        type="button"
+                        onclick="startGame('facil')">
+
+                        <div class="difficulty-emoji">🌱</div>
+                        <h3>Fácil</h3>
+                        <p>3 parejas<br>6 tarjetas</p>
+
+                    </button>
+
+                    <button class="difficulty-option"
+                        type="button"
+                        onclick="startGame('intermedio')">
+
+                        <div class="difficulty-emoji">🚦</div>
+                        <h3>Intermedio</h3>
+                        <p>6 parejas<br>12 tarjetas</p>
+
+                    </button>
+
+                    <button class="difficulty-option"
+                        type="button"
+                        onclick="startGame('dificil')">
+
+                        <div class="difficulty-emoji">🏆</div>
+                        <h3>Difícil</h3>
+                        <p>8 parejas<br>16 tarjetas</p>
+
+                    </button>
+
+                </div>
+
+                <div class="memory-center">
+                    <button class="memory-btn memory-btn-light"
+                        type="button"
+                        onclick="showMemoryScreen('topics')">
+                        ← Volver a los temas
+                    </button>
+                </div>
+
+            </section>
+
+            <!-- PANTALLA 3: TABLERO DEL MEMORAMA -->
+            <section class="memory-screen" id="screen-game">
+
+                <h2 class="memory-title" id="game-title">
+                    Memorama vial
+                </h2>
+
+                <!-- ESTADÍSTICAS -->
+                <div class="memory-stats">
+
+                    <div class="memory-stat">
+                        <span>Movimientos</span>
+                        <strong id="moves">0</strong>
+                    </div>
+
+                    <div class="memory-stat">
+                        <span>Parejas encontradas</span>
+                        <strong id="pairs">0</strong>
+                    </div>
+
+                    <div class="memory-stat">
+                        <span>Tiempo</span>
+                        <strong id="timer">00:00</strong>
+                    </div>
+
+                    <div class="memory-actions">
+                        <button class="memory-btn memory-btn-blue"
+                            type="button"
+                            onclick="restartGame()">
+                            🔄 Reiniciar
+                        </button>
+
+                        <button class="memory-btn memory-btn-light"
+                            type="button"
+                            onclick="backToDifficulty()">
+                            ← Dificultad
+                        </button>
+                    </div>
+
+                </div>
+
+                <!-- TARJETAS BOCA ABAJO -->
+                <div class="memory-board" id="memory-board"></div>
+
+                <div class="memory-tip">
+                    💡 Voltea dos tarjetas por turno.
+                    Si muestran la misma señal, encontraste una pareja.
+                    ¡Encuentra todas para ganar!
+                </div>
+
+                <!-- MENSAJE DE VICTORIA -->
+                <div class="memory-win" id="win-message">
+
+                    <h2>🎉 ¡Felicidades, lo lograste!</h2>
+
+                    <p id="win-text"></p>
+
+                    <button class="memory-btn memory-btn-green"
+                        type="button"
+                        onclick="restartGame()">
+                        Volver a jugar
+                    </button>
+
+                    <button class="memory-btn memory-btn-blue"
+                        type="button"
+                        onclick="backToTopics()">
+                        Elegir otro tema
+                    </button>
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- PIE DE PÁGINA -->
+        <footer>
+            CECYTO VIAL · CECyTEM, Plantel Villa Victoria
+        </footer>
+
+    </main>
+
+    <!-- ARCHIVO ORIGINAL DEL MENÚ -->
+    <script src="script.js"></script>
+
+    <script>
+        // DATOS DE LOS SEÑALAMIENTOS
+        const signs = {
+            preventivos: [
+                { name: "Curva peligrosa", icon: "↪", shape: "shape-warning" },
+                { name: "Cruce de caminos", icon: "✚", shape: "shape-warning" },
+                { name: "Zona escolar", icon: "🚸", shape: "shape-warning" },
+                { name: "Cruce peatonal", icon: "🚶", shape: "shape-warning" },
+                { name: "Camino resbaloso", icon: "〰", shape: "shape-warning" },
+                { name: "Obras en camino", icon: "🔨", shape: "shape-warning" },
+                { name: "Semáforo próximo", icon: "🚦", shape: "shape-warning" },
+                { name: "Reductor de velocidad", icon: "━", shape: "shape-warning" }
+            ],
+
+            informativos: [
+                { name: "Hospital", icon: "H", shape: "shape-information" },
+                { name: "Estacionamiento", icon: "P", shape: "shape-information" },
+                { name: "Gasolinera", icon: "⛽", shape: "shape-information" },
+                { name: "Restaurante", icon: "🍴", shape: "shape-information" },
+                { name: "Aeropuerto", icon: "✈", shape: "shape-information" },
+                { name: "Parada de autobús", icon: "🚌", shape: "shape-information" },
+                { name: "Primeros auxilios", icon: "✚", shape: "shape-information" },
+                { name: "Información turística", icon: "i", shape: "shape-information" }
+            ],
+
+            restrictivos: [
+                { name: "Alto", icon: "ALTO", shape: "shape-restriction" },
+                { name: "Prohibido estacionar", icon: "E", shape: "shape-restriction" },
+                { name: "No dar vuelta", icon: "↰", shape: "shape-restriction" },
+                { name: "Prohibido el paso", icon: "━", shape: "shape-restriction" },
+                { name: "Velocidad máxima", icon: "40", shape: "shape-restriction" },
+                { name: "No rebasar", icon: "⇄", shape: "shape-restriction" },
+                { name: "Prohibido girar", icon: "↩", shape: "shape-restriction" },
+                { name: "Circulación prohibida", icon: "−", shape: "shape-restriction" }
+            ]
+        };
+
+        // NOMBRES DE LOS TEMAS
+        const topicNames = {
+            preventivos: "Señalamientos preventivos",
+            informativos: "Señalamientos informativos",
+            restrictivos: "Señalamientos restrictivos"
+        };
+
+        // CONFIGURACIÓN DE DIFICULTADES
+        const difficulties = {
+            facil: {
+                name: "Fácil",
+                pairs: 3
+            },
+            intermedio: {
+                name: "Intermedio",
+                pairs: 6
+            },
+            dificil: {
+                name: "Difícil",
+                pairs: 8
+            }
+        };
+
+        // VARIABLES DEL JUEGO
+        let selectedTopic = "";
+        let selectedDifficulty = "";
+        let deck = [];
+
+        let firstCard = null;
+        let secondCard = null;
+        let lockBoard = false;
+
+        let moves = 0;
+        let matchedPairs = 0;
+        let seconds = 0;
+
+        let timerInterval = null;
+        let gameStarted = false;
+
+        // CAMBIAR DE PANTALLA
+        function showMemoryScreen(name) {
+            document.querySelectorAll(".memory-screen").forEach(screen => {
+                screen.classList.remove("active");
+            });
+
+            document.getElementById("screen-" + name)
+                .classList.add("active");
+        }
+
+        // ELEGIR EL TEMA
+        function selectTopic(topic) {
+            selectedTopic = topic;
+
+            document.getElementById("selected-topic-text").textContent =
+                "Tema seleccionado: " + topicNames[topic];
+
+            showMemoryScreen("difficulty");
+        }
+
+        // INICIAR UNA PARTIDA
+        function startGame(difficulty) {
+            selectedDifficulty = difficulty;
+
+            resetGameStats();
+
+            const settings = difficulties[difficulty];
+
+            document.getElementById("game-title").textContent =
+                topicNames[selectedTopic] + " · " + settings.name;
+
+            // Seleccionar las señales necesarias
+            const selectedSigns = signs[selectedTopic]
+                .slice(0, settings.pairs);
+
+            deck = [];
+
+            // Crear dos tarjetas por cada señal
+            selectedSigns.forEach((sign, index) => {
+                deck.push({
+                    ...sign,
+                    id: index + "-a",
+                    pairId: index
+                });
+
+                deck.push({
+                    ...sign,
+                    id: index + "-b",
+                    pairId: index
+                });
+            });
+
+            // Mezclar las tarjetas
+            shuffleDeck(deck);
+
+            // Dibujar las tarjetas
+            renderBoard();
+
+            showMemoryScreen("game");
+            startTimer();
+        }
+
+        // MEZCLAR LAS TARJETAS
+        function shuffleDeck(cards) {
+            for (let i = cards.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+
+                [cards[i], cards[j]] = [cards[j], cards[i]];
+            }
+        }
+
+        // CREAR EL TABLERO
+        function renderBoard() {
+            const board = document.getElementById("memory-board");
+
+            board.innerHTML = "";
+
+            deck.forEach((card, index) => {
+                const button = document.createElement("button");
+
+                button.type = "button";
+                button.className = "memory-card";
+
+                button.setAttribute(
+                    "aria-label",
+                    "Tarjeta oculta " + (index + 1)
+                );
+
+                button.innerHTML = `
+                    <div class="memory-card-inner">
+
+                        <div class="memory-face memory-back">
+                            <span class="memory-question">?</span>
+                            <small>CECYTO VIAL</small>
+                        </div>
+
+                        <div class="memory-face memory-front">
+
+                            <div class="memory-sign ${card.shape}">
+                                <span>${card.icon}</span>
+                            </div>
+
+                            <div class="memory-sign-name">
+                                ${card.name}
+                            </div>
+
+                        </div>
+
+                    </div>
+                `;
+
+                button.addEventListener("click", () => {
+                    flipCard(button, card);
+                });
+
+                board.appendChild(button);
+            });
+        }
+
+        // VOLTEAR UNA TARJETA
+        function flipCard(button, card) {
+            if (
+                lockBoard ||
+                button.classList.contains("flipped") ||
+                button.classList.contains("matched")
+            ) {
+                return;
+            }
+
+            button.classList.add("flipped");
+            button.setAttribute("aria-label", card.name);
+
+            if (firstCard === null) {
+                firstCard = {
+                    button: button,
+                    card: card
+                };
+
+                return;
+            }
+
+            secondCard = {
+                button: button,
+                card: card
+            };
+
+            moves++;
+
+            document.getElementById("moves").textContent = moves;
+
+            checkMatch();
+        }
+
+        // COMPROBAR SI LAS TARJETAS COINCIDEN
+        function checkMatch() {
+            lockBoard = true;
+
+            if (firstCard.card.pairId === secondCard.card.pairId) {
+                // LAS DOS TARJETAS SON IGUALES
+                firstCard.button.classList.add("matched");
+                secondCard.button.classList.add("matched");
+
+                firstCard.button.disabled = true;
+                secondCard.button.disabled = true;
+
+                matchedPairs++;
+
+                document.getElementById("pairs").textContent =
+                    matchedPairs;
+
+                clearSelection();
+
+                // COMPROBAR SI SE ENCONTRARON TODAS LAS PAREJAS
+                if (
+                    matchedPairs ===
+                    difficulties[selectedDifficulty].pairs
+                ) {
+                    finishGame();
+                }
+
+            } else {
+                // SI NO COINCIDEN, VOLVER A OCULTARLAS
+                setTimeout(() => {
+                    firstCard.button.classList.remove("flipped");
+                    secondCard.button.classList.remove("flipped");
+
+                    firstCard.button.setAttribute(
+                        "aria-label",
+                        "Tarjeta oculta"
+                    );
+
+                    secondCard.button.setAttribute(
+                        "aria-label",
+                        "Tarjeta oculta"
+                    );
+
+                    clearSelection();
+                }, 900);
+            }
+        }
+
+        // LIMPIAR LA SELECCIÓN ACTUAL
+        function clearSelection() {
+            firstCard = null;
+            secondCard = null;
+            lockBoard = false;
+        }
+
+        // REINICIAR LAS ESTADÍSTICAS
+        function resetGameStats() {
+            clearInterval(timerInterval);
+
+            moves = 0;
+            matchedPairs = 0;
+            seconds = 0;
+
+            firstCard = null;
+            secondCard = null;
+            lockBoard = false;
+            gameStarted = false;
+
+            document.getElementById("moves").textContent = "0";
+            document.getElementById("pairs").textContent = "0";
+            document.getElementById("timer").textContent = "00:00";
+
+            document.getElementById("win-message").classList.remove("show");
+        }
+
+        // INICIAR EL CRONÓMETRO
+        function startTimer() {
+            clearInterval(timerInterval);
+
+            gameStarted = true;
+
+            timerInterval = setInterval(() => {
+                if (!gameStarted) {
+                    return;
+                }
+
+                seconds++;
+
+                const minutes = Math.floor(seconds / 60);
+                const remainingSeconds = seconds % 60;
+
+                document.getElementById("timer").textContent =
+                    String(minutes).padStart(2, "0") + ":" +
+                    String(remainingSeconds).padStart(2, "0");
+
+            }, 1000);
+        }
+
+        // FINALIZAR LA PARTIDA
+        function finishGame() {
+            gameStarted = false;
+
+            clearInterval(timerInterval);
+
+            const timeText =
+                document.getElementById("timer").textContent;
+
+            document.getElementById("win-text").textContent =
+                "Terminaste el memorama de " +
+                topicNames[selectedTopic].toLowerCase() +
+                " en dificultad " +
+                difficulties[selectedDifficulty].name.toLowerCase() +
+                ". Encontraste " + matchedPairs +
+                " parejas en " + moves +
+                " movimientos y tardaste " + timeText +
+                ". ¡Sigue aprendiendo sobre seguridad vial!";
+
+            document.getElementById("win-message").classList.add("show");
+
+            document.getElementById("win-message")
+                .scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+        }
+
+        // VOLVER A JUGAR CON EL MISMO TEMA
+        function restartGame() {
+            startGame(selectedDifficulty);
+        }
+
+        // REGRESAR A LA DIFICULTAD
+        function backToDifficulty() {
+            clearInterval(timerInterval);
+
+            showMemoryScreen("difficulty");
+        }
+
+        // REGRESAR A LA SELECCIÓN DE TEMAS
+        function backToTopics() {
+            clearInterval(timerInterval);
+
+            showMemoryScreen("topics");
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Chatbot vial | CECYTO VIAL</title>
+
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body class="pagina-chatbot">
+
+    <!-- MENÚ SUPERIOR -->
+    <header class="topbar">
+        <a class="brand" href="index.html">
+            <img src="imagenes/cecytemlogo.png" alt="Logo CECyTEM">
+            <span>CECYTEM <b> Villa Victoria</b></span>
+        </a>
+
+        <button
+            class="menu-toggle"
+            onclick="toggleMenu()"
+            aria-label="Abrir menú">
+            ☰
+        </button>
+
+        <span class="top-note">
+            Prevención • Responsabilidad • Respeto vial
+        </span>
+    </header>
+
+    <!-- BARRA LATERAL -->
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main chat-main">
+
+        <header class="chat-page-heading">
+            <span class="eyebrow">PREGUNTA Y APRENDE</span>
+
+            <h1>
+                ChatBot <em>CECYTO VIAL</em>
+            </h1>
+
+            <p>
+                Un espacio creado por Quinto Semestre para resolver tus dudas sobre señales,
+                semáforos, reglamento y seguridad vial.
+            </p>
+        </header>
+
+        <!-- PANEL DEL CHATBOT -->
+        <section class="chat-panel" aria-label="Chat educativo">
+
+            <div class="chat-panel-head">
+                <div class="chat-avatar">🚦</div>
+
+                <div>
+                    <strong>CECYTO VIAL | Chatbot</strong>
+                    <span class="chat-estado">
+                        24/7/365 Disponible para ti 
+                    </span>
+                </div>
+            </div>
+
+            <div class="chat-contenedor">
+
+                <!-- HISTORIAL DE MENSAJES -->
+                <div
+                    class="chat-historial"
+                    id="chatMessages"
+                    role="log"
+                    aria-live="polite">
+
+                    <div class="chat-mensaje bot">
+                        <span class="autor">CECYTO VIAL</span>
+                        ¡Hola! 👋 Soy tu asistente "cecyto" de seguridad vial.
+                        Puedes elegir una de las 50 preguntas de abajo o
+                        escribir tu propia duda. Estoy aquí para ayudarte a aprender.
+                    </div>
+
+                </div>
+
+                <div class="chat-pie">
+
+                    <!-- PREGUNTAS SUGERIDAS -->
+                    <div class="chat-temas">
+
+                        <div class="chat-preguntas-titulo">
+                            💬 Preguntas que puedes hacerme
+                        </div>
+
+                        <p class="chat-hint">
+                            Selecciona una pregunta o escribe la tuya.
+                        </p>
+
+                        <div
+                            class="chat-opciones"
+                            id="chatOptions"
+                            aria-label="Preguntas sugeridas">
+                        </div>
+
+                    </div>
+
+                    <!-- FORMULARIO PARA ESCRIBIR -->
+                    <form class="chat-entrada" id="chatForm">
+
+                        <input
+                            type="text"
+                            id="userInput"
+                            placeholder="Escribe tu pregunta aquí..."
+                            autocomplete="off"
+                            aria-label="Escribe tu pregunta"
+                            maxlength="500"
+                            required>
+
+                        <button type="submit">
+                            Enviar ➤
+                        </button>
+
+                    </form>
+
+                    <p class="chat-nota">
+                        Este chatbot usa respuestas educativas preparadas
+                        y no sustituye las indicaciones de las autoridades de tránsito.
+                    </p>
+
+                </div>
+            </div>
+
+            <!-- INFORMACIÓN ADICIONAL -->
+            <div class="chat-mas-info">
+
+                <h3>¿Necesitas más información?</h3>
+
+                <p>
+                    Consulta fuentes oficiales de tránsito y educación vial
+                    de tu localidad para verificar las reglas vigentes.
+                </p>
+
+                <a
+                    class="chat-gemini-btn"
+                    href="https://gemini.google.com/"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    Más información ↗
+                </a>
+
+                <small>
+                    Se abrirá Gemini en una nueva pestaña.
+                </small>
+
+            </div>
+        </section>
+
+        <!-- AVISO DE SEGURIDAD -->
+        <section class="chat-aviso">
+
+            <span>🛡️</span>
+
+            <div>
+                <h3>
+                    Las señales se respetan, las vidas se protegen
+                </h3>
+
+                <p>
+                    Usa siempre la vía pública con atención, respeta a peatones
+                    y ciclistas y sigue las indicaciones oficiales.
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- SCRIPT EXTERNO -->
+    <script src="script.js"></script>
+
+    <!-- FUNCIONAMIENTO DEL CHATBOT -->
+    <script>
+        const preguntas = [
+            {
+                pregunta: '¿Qué es CECYTO VIAL?',
+                respuesta: 'Es una página educativa que promueve la prevención, la responsabilidad y el respeto a las normas de tránsito.'
+            },
+            {
+                pregunta: '¿Qué es la seguridad vial?',
+                respuesta: 'Son las medidas y conductas que ayudan a prevenir siniestros y proteger a quienes usan la vía pública.'
+            },
+            {
+                pregunta: '¿Qué es una señal restrictiva?',
+                respuesta: 'Es una señal que indica una prohibición, restricción u obligación.'
+            },
+            {
+                pregunta: '¿Qué color identifica muchas señales restrictivas?',
+                respuesta: 'El rojo suele aparecer en señales restrictivas, por ejemplo en ALTO o en prohibiciones.'
+            },
+            {
+                pregunta: '¿Qué es una señal preventiva?',
+                respuesta: 'Advierte sobre peligros o condiciones del camino que requieren atención.'
+            },
+            {
+                pregunta: '¿Qué color se usa comúnmente en señales preventivas?',
+                respuesta: 'El amarillo suele utilizarse para advertir sobre riesgos o cambios en la vía.'
+            },
+            {
+                pregunta: '¿Qué es una señal informativa?',
+                respuesta: 'Ayuda a ubicar servicios, destinos, rutas o lugares de interés.'
+            },
+            {
+                pregunta: '¿Qué indican las señales azules?',
+                respuesta: 'En muchos sistemas, el azul identifica servicios u orientación, aunque el color depende del tipo de señal.'
+            },
+            {
+                pregunta: '¿Qué significa la señal ALTO?',
+                respuesta: 'Debes detenerte por completo y avanzar solo cuando sea seguro.'
+            },
+            {
+                pregunta: '¿Qué significa ceder el paso?',
+                respuesta: 'Reducir la velocidad y permitir que pase quien tenga prioridad.'
+            },
+            {
+                pregunta: '¿Qué debo hacer ante una curva peligrosa?',
+                respuesta: 'Reducir la velocidad, mantener el carril y evitar maniobras bruscas.'
+            },
+            {
+                pregunta: '¿Qué hago si veo una zona escolar?',
+                respuesta: 'Disminuir la velocidad y prestar atención a estudiantes y cruces peatonales.'
+            },
+            {
+                pregunta: '¿Qué significa la luz roja del semáforo?',
+                respuesta: 'Detente antes de la línea o del cruce peatonal.'
+            },
+            {
+                pregunta: '¿Qué significa la luz amarilla o naranja?',
+                respuesta: 'Precaución: el semáforo cambiará. Detente si puedes hacerlo de forma segura.'
+            },
+            {
+                pregunta: '¿Qué significa la luz verde?',
+                respuesta: 'Puedes avanzar si la vía está despejada y es seguro hacerlo.'
+            },
+            {
+                pregunta: '¿Puedo avanzar con luz verde sin mirar?',
+                respuesta: 'No. Debes revisar que no haya peatones, vehículos u obstáculos.'
+            },
+            {
+                pregunta: '¿Qué hago si el semáforo no funciona?',
+                respuesta: 'Reduce la velocidad, extrema precauciones y sigue las indicaciones de agentes o la normativa local.'
+            },
+            {
+                pregunta: '¿Cuál es la función del cinturón?',
+                respuesta: 'Ayuda a proteger a los ocupantes en una frenada o colisión.'
+            },
+            {
+                pregunta: '¿Por qué no debo usar el celular al conducir?',
+                respuesta: 'Porque distrae la vista, las manos y la atención.'
+            },
+            {
+                pregunta: '¿Es seguro conducir después de beber alcohol?',
+                respuesta: 'No. El alcohol afecta los reflejos y la capacidad de tomar decisiones; elige un transporte seguro.'
+            },
+            {
+                pregunta: '¿Qué debe hacer un peatón antes de cruzar?',
+                respuesta: 'Usar el cruce cuando exista, observar ambos sentidos y verificar que los vehículos se detengan.'
+            },
+            {
+                pregunta: '¿Por dónde debe caminar un peatón?',
+                respuesta: 'Preferentemente por la banqueta o zona peatonal.'
+            },
+            {
+                pregunta: '¿Qué equipo debe usar un ciclista?',
+                respuesta: 'Casco bien ajustado y elementos visibles; además debe respetar señales y normas locales.'
+            },
+            {
+                pregunta: '¿Qué distancia debo mantener de otros vehículos?',
+                respuesta: 'Una distancia suficiente para frenar con seguridad, considerando velocidad, clima y camino.'
+            },
+            {
+                pregunta: '¿Qué hago si llueve mientras conduzco?',
+                respuesta: 'Reduce la velocidad, aumenta la distancia y enciende las luces si la visibilidad disminuye.'
+            },
+            {
+                pregunta: '¿Qué es el límite de velocidad?',
+                respuesta: 'Es la velocidad máxima permitida en un tramo, indicada por la señalización o la norma.'
+            },
+            {
+                pregunta: '¿Puedo estacionarme frente a una rampa?',
+                respuesta: 'No debes bloquear rampas ni accesos destinados a personas con movilidad reducida.'
+            },
+            {
+                pregunta: '¿Qué es una infracción vial?',
+                respuesta: 'Es el incumplimiento de una norma de tránsito que puede generar una sanción.'
+            },
+            {
+                pregunta: '¿Qué es una multa leve?',
+                respuesta: 'Es una categoría educativa para faltas de menor gravedad; la clasificación oficial depende del reglamento local.'
+            },
+            {
+                pregunta: '¿Qué es una multa grave?',
+                respuesta: 'Se refiere aquí a conductas que pueden aumentar considerablemente el riesgo vial.'
+            },
+            {
+                pregunta: '¿Qué es una multa súper grave?',
+                respuesta: 'Es una categoría educativa para conductas de alto riesgo; revisa la clasificación legal local.'
+            },
+            {
+                pregunta: '¿Cuánto cuesta una multa de tránsito?',
+                respuesta: 'El importe depende de la infracción, el municipio o estado y la normativa vigente.'
+            },
+            {
+                pregunta: '¿Dónde consulto las multas oficiales?',
+                respuesta: 'En el portal o las oficinas de la autoridad de tránsito de tu municipio o estado.'
+            },
+            {
+                pregunta: '¿Qué documentos debo llevar al conducir?',
+                respuesta: 'Los documentos exigidos por la normativa local, como licencia y documentación del vehículo.'
+            },
+            {
+                pregunta: '¿Qué hago si veo un accidente?',
+                respuesta: 'Busca un lugar seguro, llama a los servicios de emergencia y no te expongas a otro peligro.'
+            },
+            {
+                pregunta: '¿Por qué es importante el casco?',
+                respuesta: 'Reduce el riesgo de lesiones en la cabeza cuando se usa correctamente.'
+            },
+            {
+                pregunta: '¿Qué es un cruce peatonal?',
+                respuesta: 'Es una zona señalizada para que las personas crucen la calle.'
+            },
+            {
+                pregunta: '¿Qué significa no estacionarse?',
+                respuesta: 'Que no está permitido dejar el vehículo estacionado en esa zona.'
+            },
+            {
+                pregunta: '¿Qué indica una señal de hospital?',
+                respuesta: 'La ubicación o dirección hacia un servicio médico.'
+            },
+            {
+                pregunta: '¿Qué hago si un agente vial me da una indicación?',
+                respuesta: 'Mantén la calma y sigue sus instrucciones conforme a la normativa.'
+            },
+            {
+                pregunta: '¿Por qué no debo conducir con sueño?',
+                respuesta: 'El cansancio reduce la atención y el tiempo de reacción; descansa antes de conducir.'
+            },
+            {
+                pregunta: '¿Qué es la conducción defensiva?',
+                respuesta: 'Conducir anticipando riesgos y dejando espacio para reaccionar ante errores o imprevistos.'
+            },
+            {
+                pregunta: '¿Cómo puedo ser visible en bicicleta?',
+                respuesta: 'Usa luces y elementos reflectantes, especialmente de noche o con poca visibilidad.'
+            },
+            {
+                pregunta: '¿Por qué debo revisar las llantas?',
+                respuesta: 'Porque su estado influye en el agarre, el frenado y el control del vehículo.'
+            },
+            {
+                pregunta: '¿Qué hago si me paso de una salida?',
+                respuesta: 'Continúa hasta un lugar seguro para cambiar la ruta; no hagas maniobras repentinas.'
+            },
+            {
+                pregunta: '¿Qué es la prioridad de paso?',
+                respuesta: 'Es el derecho de pasar primero en una situación determinada, según señales y reglas aplicables.'
+            },
+            {
+                pregunta: '¿Puedo ignorar una señal si no vienen autos?',
+                respuesta: 'No. Respeta la señal y avanza solo cuando la norma lo permita y sea seguro.'
+            },
+            {
+                pregunta: '¿Qué significa movilidad responsable?',
+                respuesta: 'Trasladarse cuidando la propia seguridad, la de otras personas y el entorno.'
+            },
+            {
+                pregunta: '¿CECYTO VIAL sustituye el reglamento oficial?',
+                respuesta: 'No. Es un recurso educativo; consulta siempre la normativa oficial vigente.'
+            },
+            {
+                pregunta: '¿Dónde puedo aprender más?',
+                respuesta: 'Consulta las autoridades de tránsito y los materiales oficiales de educación vial de tu localidad.'
+            }
+        ];
+
+        const chatMessages = document.getElementById('chatMessages');
+        const chatOptions = document.getElementById('chatOptions');
+        const userInput = document.getElementById('userInput');
+
+        // Normaliza el texto para comparar preguntas.
+        function normalizar(texto) {
+            return texto
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/[¿?¡!.,;:]/g, ' ')
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+
+        // Crea los botones de las 50 preguntas sugeridas.
+        preguntas.forEach((item, i) => {
+            const boton = document.createElement('button');
+
+            boton.type = 'button';
+            boton.className = 'chat-opcion';
+            boton.textContent = (i + 1) + '. ' + item.pregunta;
+
+            boton.addEventListener('click', () => {
+                enviarPregunta(item.pregunta);
+            });
+
+            chatOptions.appendChild(boton);
+        });
+
+        // Agrega mensajes al historial del chat.
+        function agregarMensaje(texto, tipo) {
+            const mensaje = document.createElement('div');
+            mensaje.className = 'chat-mensaje ' + tipo;
+
+            const autor = document.createElement('span');
+            autor.className = 'autor';
+            autor.textContent = tipo === 'usuario'
+                ? 'Tú'
+                : 'CECYTO VIAL';
+
+            mensaje.appendChild(autor);
+            mensaje.appendChild(document.createTextNode(texto));
+
+            chatMessages.appendChild(mensaje);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Busca una respuesta según la pregunta del usuario.
+        function buscarRespuesta(texto) {
+            const preguntaNormalizada = normalizar(texto);
+
+            const preguntaExacta = preguntas.find(item =>
+                normalizar(item.pregunta) === preguntaNormalizada
+            );
+
+            if (preguntaExacta) {
+                return preguntaExacta.respuesta;
+            }
+
+            let mejorPregunta = null;
+            let puntaje = 0;
+
+            preguntas.forEach(item => {
+                const palabras = normalizar(item.pregunta).split(' ');
+
+                const coincidencias = palabras.filter(palabra =>
+                    palabra.length > 3 &&
+                    preguntaNormalizada.includes(palabra)
+                ).length;
+
+                if (coincidencias > puntaje) {
+                    puntaje = coincidencias;
+                    mejorPregunta = item;
+                }
+            });
+
+            if (mejorPregunta && puntaje >= 1) {
+                return mejorPregunta.respuesta;
+            }
+
+            if (
+                preguntaNormalizada.includes('semaforo') ||
+                preguntaNormalizada.includes('luz roja') ||
+                preguntaNormalizada.includes('luz verde')
+            ) {
+                return 'Ante un semáforo, respeta la luz indicada y observa siempre el entorno. Rojo significa detenerse; amarillo, prepararse para detenerse si es seguro; verde permite avanzar solo cuando el cruce esté libre.';
+            }
+
+            if (
+                preguntaNormalizada.includes('multa') ||
+                preguntaNormalizada.includes('infraccion')
+            ) {
+                return 'Las multas y sanciones dependen del reglamento vigente y del municipio. Consulta la fuente oficial local; esta página no publica cantidades para evitar datos incorrectos.';
+            }
+
+            if (
+                preguntaNormalizada.includes('accidente') ||
+                preguntaNormalizada.includes('emergencia')
+            ) {
+                return 'Mantén la calma, busca un lugar seguro y solicita ayuda a los servicios de emergencia de tu localidad. No te pongas en riesgo ni obstruyas el paso.';
+            }
+
+            return 'Puedo orientarte sobre señales viales, semáforos, reglamento, multas y seguridad de peatones, ciclistas y conductores. Intenta escribir tu pregunta de otra manera o elige una de las 50 preguntas sugeridas.';
+        }
+
+        // Envía la pregunta y muestra la respuesta.
+        function enviarPregunta(pregunta) {
+            if (!pregunta.trim()) {
+                return;
+            }
+
+            agregarMensaje(pregunta.trim(), 'usuario');
+
+            userInput.value = '';
+
+            const cargando = document.createElement('div');
+            cargando.className = 'chat-escribiendo';
+            cargando.textContent = 'CECYTO VIAL está escribiendo…';
+
+            chatMessages.appendChild(cargando);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            setTimeout(() => {
+                cargando.remove();
+
+                const respuesta = buscarRespuesta(pregunta);
+                agregarMensaje(respuesta, 'bot');
+            }, 300);
+        }
+
+        // Permite enviar la pregunta usando el formulario.
+        document.getElementById('chatForm').addEventListener('submit', evento => {
+            evento.preventDefault();
+            enviarPregunta(userInput.value);
+        });
+    </script>
+
+</body>
+</html>

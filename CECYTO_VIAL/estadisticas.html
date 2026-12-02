@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estadísticas Viales - CECyTO</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+  <nav class="navbar navbar-dark bg-success mb-4">
+    <div class="container">
+      <span class="navbar-brand fw-bold">📊 Estadísticas del Sistema Vial</span>
+      <a href="index.html" class="btn btn-outline-light btn-sm">Volver al Inicio</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="row text-center mb-4">
+      <div class="col-md-4 mb-3">
+        <div class="card border-success shadow-sm">
+          <div class="card-body">
+            <h6 class="text-muted">Usuarios Registrados</h6>
+            <h2 class="text-success fw-bold" id="total-usuarios">0</h2>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 mb-3">
+        <div class="card border-primary shadow-sm">
+          <div class="card-body">
+            <h6 class="text-muted">Evaluaciones Realizadas</h6>
+            <h2 class="text-primary fw-bold" id="total-eval">0</h2>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 mb-3">
+        <div class="card border-warning shadow-sm">
+          <div class="card-body">
+            <h6 class="text-muted">Promedio de Aciertos</h6>
+            <h2 class="text-warning fw-bold" id="promedio-eval">0%</h2>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm">
+      <div class="card-header bg-white fw-bold">Últimas Evaluaciones Registradas</div>
+      <div class="card-body table-responsive">
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>Usuario</th>
+              <th>Calificación</th>
+              <th>Fecha</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-evaluaciones"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script>
+    async function cargarEstadisticas() {
+      const { count: usuariosCount } = await db.from('usuarios').select('*', { count: 'exact', head: true });
+      document.getElementById('total-usuarios').textContent = usuariosCount || 0;
+
+      const { data: evals } = await db.from('evaluaciones').select('*, usuarios(nombre)').order('fecha', { ascending: false });
+      
+      if (evals && evals.length > 0) {
+        document.getElementById('total-eval').textContent = evals.length;
+        const suma = evals.reduce((acc, item) => acc + (item.calificacion / item.total_preguntas) * 100, 0);
+        document.getElementById('promedio-eval').textContent = Math.round(suma / evals.length) + '%';
+
+        const tbody = document.getElementById('tabla-evaluaciones');
+        tbody.innerHTML = evals.map(ev => `
+          <tr>
+            <td>${ev.usuarios ? ev.usuarios.nombre : 'Anónimo'}</td>
+            <td><span class="badge bg-success">${ev.calificacion} / ${ev.total_preguntas}</span></td>
+            <td>${new Date(ev.fecha).toLocaleDateString()}</td>
+          </tr>
+        `).join('');
+      }
+    }
+    cargarEstadisticas();
+  </script>
+</body>
+</html>

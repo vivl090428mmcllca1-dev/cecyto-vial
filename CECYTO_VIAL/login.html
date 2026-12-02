@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acceso - CECYTO VIAL</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body class="bg-light d-flex flex-column min-vh-100">
+
+  <!-- BARRA SUPERIOR -->
+  <nav class="navbar navbar-dark bg-success shadow-sm">
+    <div class="container">
+      <span class="navbar-brand fw-bold d-flex align-items-center gap-2">
+        <img src="imagenes/cecytemlogo.png" alt="Logo CECyTEM" style="height: 36px; background: white; border-radius: 50%; padding: 2px;">
+        CECyTEM Villa Victoria · CECYTO VIAL
+      </span>
+      <span class="text-white-50 small d-none d-md-inline">Prevención • Responsabilidad • Respeto vial</span>
+    </div>
+  </nav>
+
+  <!-- FORMULARIO CENTRADO -->
+  <div class="container my-auto py-4">
+    <div class="row justify-content-center">
+      <div class="col-md-5">
+        <div class="card shadow border-0">
+          <div class="card-header bg-success text-white text-center py-3">
+            <h4 class="mb-0 fw-bold" id="titulo-form">Iniciar Sesión</h4>
+            <small>Ingresa tus credenciales para acceder al sistema</small>
+          </div>
+          <div class="card-body p-4">
+            <div id="alerta" class="alert d-none"></div>
+            
+            <form id="auth-form">
+              <div class="mb-3 d-none" id="campo-nombre">
+                <label class="form-label fw-semibold">Nombre Completo</label>
+                <input type="text" id="nombre" class="form-control" placeholder="Ej. Lucero Vilchis">
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label fw-semibold">Tipo de Cuenta (Rol)</label>
+                <select id="rol" class="form-select">
+                  <option value="2">👤 Usuario (Estudiante)</option>
+                  <option value="1">⚙️ Administrador</option>
+                </select>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label fw-semibold">Correo Electrónico</label>
+                <input type="email" id="correo" class="form-control" required placeholder="correo@soycecytem.mx">
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label fw-semibold">Contraseña</label>
+                <input type="password" id="password" class="form-control" required placeholder="******">
+              </div>
+
+              <button type="submit" class="btn btn-success w-100 fw-bold py-2" id="btn-submit">Entrar al Sistema</button>
+            </form>
+
+            <hr>
+            <p class="text-center mb-0">
+              <a href="#" id="toggle-modo" class="text-success fw-semibold text-decoration-none">¿No tienes cuenta? Regístrate aquí</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="text-center text-muted py-3 small">
+    CECYTO VIAL · Plantel Villa Victoria · Grupo 504
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script>
+    let esRegistro = false;
+    const form = document.getElementById('auth-form');
+    const toggleBtn = document.getElementById('toggle-modo');
+    const alerta = document.getElementById('alerta');
+
+    function mostrarAlerta(msg, tipo) {
+      alerta.textContent = msg;
+      alerta.className = `alert alert-${tipo}`;
+      alerta.classList.remove('d-none');
+    }
+
+    function cambiarModo(mantenerAlerta = false) {
+      esRegistro = !esRegistro;
+      document.getElementById('titulo-form').textContent = esRegistro ? 'Crear Cuenta Nueva' : 'Iniciar Sesión';
+      document.getElementById('campo-nombre').classList.toggle('d-none', !esRegistro);
+      document.getElementById('btn-submit').textContent = esRegistro ? 'Registrarme' : 'Entrar al Sistema';
+      toggleBtn.textContent = esRegistro ? '¿Ya tienes cuenta? Inicia sesión' : '¿No tienes cuenta? Regístrate aquí';
+      if (!mantenerAlerta) {
+        alerta.classList.add('d-none');
+      }
+    }
+
+    // Verificar si supabase.js cargó correctamente
+    if (typeof db === 'undefined') {
+      mostrarAlerta('Error: No se cargó el archivo supabase.js (revisa que no se llame supabase.js.txt) o no hay conexión a internet.', 'danger');
+    }
+
+    // Si ya tiene sesión activa, enviarlo directo adentro
+    const sesionExistente = JSON.parse(localStorage.getItem('usuario_vial'));
+    if (sesionExistente) {
+      window.location.href = sesionExistente.rol_id === 1 ? 'panel_admin.html' : 'index.html';
+    }
+
+    toggleBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      cambiarModo(false);
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('btn-submit');
+      btn.disabled = true;
+
+      try {
+        const correo = document.getElementById('correo').value.trim();
+        const password = document.getElementById('password').value.trim();
+        const nombre = document.getElementById('nombre').value.trim();
+        const rolSeleccionado = parseInt(document.getElementById('rol').value);
+
+        if (esRegistro) {
+          if (!nombre) {
+            mostrarAlerta('Por favor escribe tu nombre completo.', 'warning');
+            btn.disabled = false;
+            return;
+          }
+
+          const { error } = await db.from('usuarios').insert([{ 
+            nombre, 
+            correo, 
+            password, 
+            rol_id: rolSeleccionado 
+          }]);
+          
+          if (error) {
+            mostrarAlerta('Error de Supabase al registrar: ' + error.message, 'danger');
+          } else {
+            mostrarAlerta('¡Cuenta creada con éxito! Ahora dale clic en "Entrar al Sistema".', 'success');
+            cambiarModo(true);
+          }
+        } else {
+          const { data, error } = await db.from('usuarios')
+            .select('*, roles(nombre)')
+            .eq('correo', correo)
+            .eq('password', password)
+            .eq('rol_id', rolSeleccionado)
+            .single();
+
+          if (error || !data) {
+            mostrarAlerta('Datos incorrectos o el rol no coincide: ' + (error ? error.message : ''), 'danger');
+          } else {
+            localStorage.setItem('usuario_vial', JSON.stringify(data));
+            window.location.href = data.rol_id === 1 ? 'panel_admin.html' : 'index.html';
+          }
+        }
+      } catch (err) {
+        mostrarAlerta('Error inesperado: ' + err.message, 'danger');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

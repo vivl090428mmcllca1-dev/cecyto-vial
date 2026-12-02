@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Administrador - CECyTO</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+  <nav class="navbar navbar-dark bg-dark mb-4">
+    <div class="container">
+      <span class="navbar-brand fw-bold">⚙️ Panel Administrador - Normativa Vial</span>
+      <div>
+        <a href="estadisticas.html" class="btn btn-outline-info btn-sm me-2">Estadísticas</a>
+        <button onclick="cerrarSesion()" class="btn btn-danger btn-sm">Cerrar Sesión</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="row">
+      <div class="col-md-4 mb-4">
+        <div class="card shadow-sm">
+          <div class="card-header bg-success text-white fw-bold">Agregar Infracción</div>
+          <div class="card-body">
+            <form id="form-infraccion">
+              <div class="mb-2">
+                <label class="form-label">Artículo</label>
+                <input type="text" id="articulo" class="form-control" placeholder="Ej. Art. 90" required>
+              </div>
+              <div class="mb-2">
+                <label class="form-label">Descripción</label>
+                <textarea id="descripcion" class="form-control" rows="2" required></textarea>
+              </div>
+              <div class="mb-2">
+                <label class="form-label">Gravedad</label>
+                <select id="gravedad" class="form-select">
+                  <option value="Leve">Leve</option>
+                  <option value="Grave">Grave</option>
+                  <option value="Supergrave">Supergrave</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Multa (UMAs)</label>
+                <input type="text" id="multa" class="form-control" placeholder="Ej. 15 UMAs" required>
+              </div>
+              <button type="submit" class="btn btn-success w-100">Guardar en Supabase</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-8">
+        <div class="card shadow-sm">
+          <div class="card-header bg-white fw-bold">Infracciones Registradas (Villa Victoria / EDOMEX)</div>
+          <div class="card-body table-responsive">
+            <table class="table table-hover">
+              <thead>
+                <tr>
+                  <th>Artículo</th>
+                  <th>Descripción</th>
+                  <th>Gravedad</th>
+                  <th>Multa</th>
+                  <th>Acción</th>
+                </tr>
+              </thead>
+              <tbody id="lista-infracciones"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script>
+    const usuario = JSON.parse(localStorage.getItem('usuario_vial'));
+    if (!usuario || usuario.rol_id !== 1) {
+      alert('Acceso denegado. Solo administradores.');
+      window.location.href = 'login.html';
+    }
+
+    async function cargarInfracciones() {
+      const { data } = await db.from('infracciones').select('*').order('id', { ascending: false });
+      const tbody = document.getElementById('lista-infracciones');
+      tbody.innerHTML = (data || []).map(inf => `
+        <tr>
+          <td class="fw-bold">${inf.articulo}</td>
+          <td>${inf.descripcion}</td>
+          <td><span class="badge bg-secondary">${inf.gravedad}</span></td>
+          <td>${inf.multa_uma}</td>
+          <td><button class="btn btn-sm btn-outline-danger" onclick="eliminar(${inf.id})">Eliminar</button></td>
+        </tr>
+      `).join('');
+    }
+
+    document.getElementById('form-infraccion').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      await db.from('infracciones').insert([{
+        articulo: document.getElementById('articulo').value,
+        descripcion: document.getElementById('descripcion').value,
+        gravedad: document.getElementById('gravedad').value,
+        multa_uma: document.getElementById('multa').value
+      }]);
+      e.target.reset();
+      cargarInfracciones();
+    });
+
+    async function eliminar(id) {
+      await db.from('infracciones').delete().eq('id', id);
+      cargarInfracciones();
+    }
+
+    function cerrarSesion() {
+      localStorage.removeItem('usuario_vial');
+      window.location.href = 'login.html';
+    }
+
+    cargarInfracciones();
+  </script>
+</body>
+</html>

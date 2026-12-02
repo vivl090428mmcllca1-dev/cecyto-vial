@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CECYTO VIAL | Inicio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body class="home">
+
+    <!-- MENÚ SUPERIOR -->
+    <header class="topbar">
+
+        <a class="brand" href="index.html">
+            <img src="imagenes/cecytemlogo.png" alt="Logo CECyTEM">
+            <span>
+                CECyTEM <b>Villa Victoria</b>
+            </span>
+        </a>
+
+        <button class="menu-toggle" onclick="toggleMenu()" aria-label="Abrir menú">
+            ☰
+        </button>
+
+        <!-- ENLACES DE ACCESO RÁPIDO -->
+        <div class="d-flex gap-2 align-items-center">
+            <a href="login.html" class="btn btn-success btn-sm">Iniciar Sesión</a>
+            <a href="cuestionario.html" class="btn btn-outline-success btn-sm">Evaluación</a>
+            <a href="estadisticas.html" class="btn btn-outline-dark btn-sm">Estadísticas</a>
+        </div>
+
+        <span class="top-note d-none d-md-inline">
+            Prevención • Responsabilidad • Respeto vial
+        </span>
+
+    </header>
+
+    <!-- BARRA LATERAL -->
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main home-main">
+
+        <!-- SECCIÓN PRINCIPAL -->
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <span class="eyebrow">
+                    Plantel, Villa Victoria
+                </span>
+                <h1>
+                    Muévete seguro.
+                    <br>
+                    <em>CECYTO VIAL</em>
+                </h1>
+                <h2> 
+                    Quinto Semestre | Grupo 504
+                </h2>
+
+                <p>
+                   Kenia Tenorio | Mariale Orozco | Lucero Vilchis | Brenda Uribe | Maria de Jesus Piña
+                </p>
+                <p>
+                    Jesus Eduardo Garcia Alvarez | Construye Aplicaciones Web 
+                </p>
+
+                <div class="d-flex flex-wrap gap-2 mt-3">
+                    <a class="btn btn-green" href="proposito.html">
+                        CECYTO VIAL <span>→</span>
+                    </a>
+                    <a class="btn btn-outline-success" href="login.html">
+                        Iniciar Sesión / Registro
+                    </a>
+                    <a class="btn btn-outline-dark" href="cuestionario.html">
+                        Cuestionario Vial
+                    </a>
+                </div>
+
+            </div>
+
+            <!-- DISTINTIVO DE SEGURIDAD VIAL -->
+            <div class="hero-stamp">
+                🚦
+                <small>
+                    "Cuida tu seguridad
+                    <br>
+                    durante el camino"
+                </small>
+            </div>
+
+        </section>
+
+        <!-- TARJETAS DE BIENVENIDA -->
+        <section class="welcome-grid">
+
+            <!-- TARJETA DE SEÑALES VIALES -->
+            <article class="welcome-card">
+                <span class="card-icon">🛑</span>
+                <h2>Identifica las señales</h2>
+                <p>
+                    Conoce las señales restrictivas, preventivas e informativas
+                    y aprende qué te indican.
+                </p>
+                <a href="senalamiento.html">Explorar señales</a>
+            </article>
+
+            <!-- TARJETA DE SEMÁFOROS -->
+            <article class="welcome-card">
+                <span class="card-icon">🚦</span>
+                <h2>El semáforo</h2>
+                <p>
+                    Descubre su historia asi como tambien qué significa cada 
+                    luz y cómo actuar con precaución.
+                </p>
+                <a href="semaforos.html">Ver explicación</a>
+            </article>
+
+            <!-- TARJETA DEL REGLAMENTO -->
+            <article class="welcome-card">
+                <span class="card-icon">📋</span>
+                <h2>Reglamento Vial</h2>
+                <p>
+                    Repasa el reglamento vial de Villa Victoria e infórmate.
+                </p>
+                <a href="reglamento.html">Leer reglamento</a>
+            </article>
+
+        </section>
+
+        <!-- PIE DE PÁGINA -->
+        <footer>
+            CECYTO VIAL · Educación para una movilidad segura
+        </footer>
+
+    </main>
+
+    <!-- ARCHIVO JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
