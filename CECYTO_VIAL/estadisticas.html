@@ -12,7 +12,7 @@
   <!-- BARRA SUPERIOR -->
   <nav class="navbar navbar-dark bg-success shadow-sm">
     <div class="container">
-      <span class="navbar-brand fw-bold">📊 Estadísticas de Infracciones · Villa Victoria</span>
+      <span class="navbar-brand fw-bold">📊 Estadísticas y Control de Placas · Villa Victoria</span>
       <a href="index.html" class="btn btn-outline-light btn-sm">Volver al Inicio</a>
     </div>
   </nav>
@@ -20,96 +20,105 @@
   <div class="container my-4">
     <!-- TARJETAS DE MÉTRICAS PRINCIPALES -->
     <div class="row g-3 mb-4 text-center">
-      <div class="col-md-3 col-6">
-        <div class="card shadow-sm border-success h-100">
+      <div class="col-md-2 col-6">
+        <div class="card shadow-sm border-dark h-100">
           <div class="card-body">
-            <h6 class="text-muted">Total Infracciones</h6>
-            <h2 class="text-success fw-bold" id="total-infracciones">0</h2>
+            <h6 class="text-muted small">Total Placas</h6>
+            <h2 class="text-dark fw-bold" id="total-infracciones">0</h2>
           </div>
         </div>
       </div>
-      <div class="col-md-3 col-6">
+      <div class="col-md-2 col-6">
+        <div class="card shadow-sm border-success h-100">
+          <div class="card-body">
+            <h6 class="text-muted small">Multas Pagadas</h6>
+            <h2 class="text-success fw-bold" id="total-pagadas">0</h2>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-2 col-6">
+        <div class="card shadow-sm border-danger h-100">
+          <div class="card-body">
+            <h6 class="text-muted small">Pendientes de Pago</h6>
+            <h2 class="text-danger fw-bold" id="total-pendientes">0</h2>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-2 col-6">
         <div class="card shadow-sm border-info h-100">
           <div class="card-body">
-            <h6 class="text-muted">Faltas Leves</h6>
+            <h6 class="text-muted small">Faltas Leves</h6>
             <h2 class="text-info fw-bold" id="total-leves">0</h2>
           </div>
         </div>
       </div>
-      <div class="col-md-3 col-6">
+      <div class="col-md-2 col-6">
         <div class="card shadow-sm border-warning h-100">
           <div class="card-body">
-            <h6 class="text-muted">Faltas Graves</h6>
+            <h6 class="text-muted small">Faltas Graves</h6>
             <h2 class="text-warning fw-bold" id="total-graves">0</h2>
           </div>
         </div>
       </div>
-      <div class="col-md-3 col-6">
+      <div class="col-md-2 col-6">
         <div class="card shadow-sm border-danger h-100">
           <div class="card-body">
-            <h6 class="text-muted">Faltas Supergraves</h6>
+            <h6 class="text-muted small">Supergraves</h6>
             <h2 class="text-danger fw-bold" id="total-supergraves">0</h2>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- GRÁFICA DE BARRAS POR GRAVEDAD -->
+    <!-- GRÁFICA DE PORCENTAJE DE PAGOS -->
     <div class="card shadow-sm mb-4">
       <div class="card-header bg-white fw-bold">
-        Distribución de Infracciones Registradas en Villa Victoria (%)
+        Cumplimiento de Pago de Infracciones en Villa Victoria (%)
       </div>
       <div class="card-body">
         <div class="mb-3">
           <div class="d-flex justify-content-between small fw-semibold">
-            <span>🟢 Leves</span>
-            <span id="pct-leves">0%</span>
+            <span>✅ Multas Pagadas</span>
+            <span id="pct-pagadas">0%</span>
           </div>
           <div class="progress" style="height: 20px;">
-            <div id="bar-leves" class="progress-bar bg-info" style="width: 0%"></div>
-          </div>
-        </div>
-
-        <div class="mb-3">
-          <div class="d-flex justify-content-between small fw-semibold">
-            <span>🟡 Graves</span>
-            <span id="pct-graves">0%</span>
-          </div>
-          <div class="progress" style="height: 20px;">
-            <div id="bar-graves" class="progress-bar bg-warning text-dark" style="width: 0%"></div>
+            <div id="bar-pagadas" class="progress-bar bg-success" style="width: 0%"></div>
           </div>
         </div>
 
         <div class="mb-1">
           <div class="d-flex justify-content-between small fw-semibold">
-            <span>🔴 Supergraves</span>
-            <span id="pct-supergraves">0%</span>
+            <span>⏳ Pendientes de Pago</span>
+            <span id="pct-pendientes">0%</span>
           </div>
           <div class="progress" style="height: 20px;">
-            <div id="bar-supergraves" class="progress-bar bg-danger" style="width: 0%"></div>
+            <div id="bar-pendientes" class="progress-bar bg-danger" style="width: 0%"></div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- TABLA DE INFRACCIONES EN VILLA VICTORIA -->
+    <!-- TABLA DE PLACAS, ESTATUS Y PAGOS -->
     <div class="card shadow-sm">
-      <div class="card-header bg-white fw-bold d-flex justify-content-between align-items-center">
-        <span>Registro Normativo de Infracciones (Villa Victoria / EDOMEX)</span>
-        <span class="badge bg-success">En tiempo real · Supabase</span>
+      <div class="card-header bg-white fw-bold d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <span>Historial de Placas e Infracciones (Villa Victoria / EDOMEX)</span>
+        <input type="text" id="buscador-placa" class="form-control form-control-sm w-auto" placeholder="🔍 Buscar por placa...">
       </div>
       <div class="card-body table-responsive">
         <table class="table table-striped align-middle">
           <thead>
             <tr>
+              <th>Placa</th>
               <th>Artículo</th>
-              <th>Descripción de la Infracción</th>
+              <th>Infracción</th>
               <th>Gravedad</th>
-              <th>Sanción / Multa (UMA)</th>
+              <th>Multa (UMA)</th>
+              <th>Estatus</th>
+              <th>Estado de Pago</th>
             </tr>
           </thead>
           <tbody id="tabla-infracciones">
-            <tr><td colspan="4" class="text-center text-muted">Cargando datos desde Supabase...</td></tr>
+            <tr><td colspan="7" class="text-center text-muted">Cargando datos desde Supabase...</td></tr>
           </tbody>
         </table>
       </div>
@@ -119,65 +128,89 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase.js"></script>
   <script>
-    async function cargarEstadisticasInfracciones() {
-      const { data, error } = await db.from('infracciones').select('*').order('id', { ascending: true });
+    let todasLasInfracciones = [];
+
+    function renderizarTabla(lista) {
       const tbody = document.getElementById('tabla-infracciones');
-
-      if (error) {
-        tbody.innerHTML = `<tr><td colspan="4" class="text-danger text-center">Error al cargar datos: ${error.message}</td></tr>`;
-        return;
-      }
-
-      const lista = data || [];
-      const total = lista.length;
-      const leves = lista.filter(i => i.gravedad?.toLowerCase() === 'leve').length;
-      const graves = lista.filter(i => i.gravedad?.toLowerCase() === 'grave').length;
-      const supergraves = lista.filter(i => i.gravedad?.toLowerCase().includes('super')).length;
-
-      // Actualizar contadores
-      document.getElementById('total-infracciones').textContent = total;
-      document.getElementById('total-leves').textContent = leves;
-      document.getElementById('total-graves').textContent = graves;
-      document.getElementById('total-supergraves').textContent = supergraves;
-
-      // Calcular porcentajes para las barras
-      const pctLeves = total > 0 ? Math.round((leves / total) * 100) : 0;
-      const pctGraves = total > 0 ? Math.round((graves / total) * 100) : 0;
-      const pctSuper = total > 0 ? Math.round((supergraves / total) * 100) : 0;
-
-      document.getElementById('pct-leves').textContent = `${pctLeves}% (${leves})`;
-      document.getElementById('bar-leves').style.width = `${pctLeves}%`;
-
-      document.getElementById('pct-graves').textContent = `${pctGraves}% (${graves})`;
-      document.getElementById('bar-graves').style.width = `${pctGraves}%`;
-
-      document.getElementById('pct-supergraves').textContent = `${pctSuper}% (${supergraves})`;
-      document.getElementById('bar-supergraves').style.width = `${pctSuper}%`;
-
-      // Llenar tabla
-      if (total === 0) {
-        tbody.innerHTML = '<tr><td colspan="4" class="text-center text-muted">Aún no hay infracciones registradas en la base de datos.</td></tr>';
+      if (lista.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" class="text-center text-muted">No se encontraron registros con esa placa.</td></tr>';
         return;
       }
 
       tbody.innerHTML = '';
       lista.forEach(item => {
-        let badgeColor = 'secondary';
+        let badgeGravedad = 'secondary';
         const g = (item.gravedad || '').toLowerCase();
-        if (g === 'leve') badgeColor = 'info text-dark';
-        else if (g === 'grave') badgeColor = 'warning text-dark';
-        else if (g.includes('super')) badgeColor = 'danger';
+        if (g === 'leve') badgeGravedad = 'info text-dark';
+        else if (g === 'grave') badgeGravedad = 'warning text-dark';
+        else if (g.includes('super')) badgeGravedad = 'danger';
+
+        const badgeEstatus = item.estatus === 'Retenido / Corralón'
+          ? '<span class="badge bg-dark">Retenido / Corralón</span>'
+          : `<span class="badge bg-primary">${item.estatus || 'Activa'}</span>`;
+
+        const badgePago = item.pagada
+          ? '<span class="badge bg-success">✅ Pagada</span>'
+          : '<span class="badge bg-danger">❌ No Pagada</span>';
 
         tbody.innerHTML += `
           <tr>
-            <td class="fw-bold">${item.articulo}</td>
+            <td class="fw-bold text-uppercase">${item.placa || 'SIN PLACA'}</td>
+            <td class="fw-semibold">${item.articulo}</td>
             <td>${item.descripcion}</td>
-            <td><span class="badge bg-${badgeColor}">${item.gravedad}</span></td>
-            <td class="fw-semibold">${item.multa_uma}</td>
+            <td><span class="badge bg-${badgeGravedad}">${item.gravedad}</span></td>
+            <td>${item.multa_uma}</td>
+            <td>${badgeEstatus}</td>
+            <td>${badgePago}</td>
           </tr>
         `;
       });
     }
+
+    async function cargarEstadisticasInfracciones() {
+      const { data, error } = await db.from('infracciones').select('*').order('id', { ascending: false });
+      const tbody = document.getElementById('tabla-infracciones');
+
+      if (error) {
+        tbody.innerHTML = `<tr><td colspan="7" class="text-danger text-center">Error al cargar datos: ${error.message}</td></tr>`;
+        return;
+      }
+
+      todasLasInfracciones = data || [];
+      const total = todasLasInfracciones.length;
+      const pagadas = todasLasInfracciones.filter(i => i.pagada === true).length;
+      const pendientes = total - pagadas;
+      const leves = todasLasInfracciones.filter(i => i.gravedad?.toLowerCase() === 'leve').length;
+      const graves = todasLasInfracciones.filter(i => i.gravedad?.toLowerCase() === 'grave').length;
+      const supergraves = todasLasInfracciones.filter(i => i.gravedad?.toLowerCase().includes('super')).length;
+
+      // Actualizar contadores
+      document.getElementById('total-infracciones').textContent = total;
+      document.getElementById('total-pagadas').textContent = pagadas;
+      document.getElementById('total-pendientes').textContent = pendientes;
+      document.getElementById('total-leves').textContent = leves;
+      document.getElementById('total-graves').textContent = graves;
+      document.getElementById('total-supergraves').textContent = supergraves;
+
+      // Calcular porcentajes de pago
+      const pctPagadas = total > 0 ? Math.round((pagadas / total) * 100) : 0;
+      const pctPendientes = total > 0 ? Math.round((pendientes / total) * 100) : 0;
+
+      document.getElementById('pct-pagadas').textContent = `${pctPagadas}% (${pagadas})`;
+      document.getElementById('bar-pagadas').style.width = `${pctPagadas}%`;
+
+      document.getElementById('pct-pendientes').textContent = `${pctPendientes}% (${pendientes})`;
+      document.getElementById('bar-pendientes').style.width = `${pctPendientes}%`;
+
+      renderizarTabla(todasLasInfracciones);
+    }
+
+    // Filtro en vivo por placa
+    document.getElementById('buscador-placa').addEventListener('input', (e) => {
+      const texto = e.target.value.trim().toLowerCase();
+      const filtradas = todasLasInfracciones.filter(i => (i.placa || '').toLowerCase().includes(texto));
+      renderizarTabla(filtradas);
+    });
 
     cargarEstadisticasInfracciones();
   </script>
