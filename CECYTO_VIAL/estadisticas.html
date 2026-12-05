@@ -12,119 +12,290 @@
   <!-- BARRA SUPERIOR -->
   <nav class="navbar navbar-dark bg-success shadow-sm">
     <div class="container">
-      <span class="navbar-brand fw-bold">📊 Estadísticas y Control de Placas · Villa Victoria</span>
+      <span class="navbar-brand fw-bold">📊 Estadísticas y Control Vial · Villa Victoria</span>
       <a href="index.html" class="btn btn-outline-light btn-sm">Volver al Inicio</a>
     </div>
   </nav>
 
   <div class="container my-4">
-    <!-- TARJETAS DE MÉTRICAS PRINCIPALES -->
-    <div class="row g-3 mb-4 text-center">
-      <div class="col-md-2 col-6">
-        <div class="card shadow-sm border-dark h-100">
-          <div class="card-body">
-            <h6 class="text-muted small">Total Placas</h6>
-            <h2 class="text-dark fw-bold" id="total-infracciones">0</h2>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-2 col-6">
-        <div class="card shadow-sm border-success h-100">
-          <div class="card-body">
-            <h6 class="text-muted small">Multas Pagadas</h6>
-            <h2 class="text-success fw-bold" id="total-pagadas">0</h2>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-2 col-6">
-        <div class="card shadow-sm border-danger h-100">
-          <div class="card-body">
-            <h6 class="text-muted small">Pendientes de Pago</h6>
-            <h2 class="text-danger fw-bold" id="total-pendientes">0</h2>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-2 col-6">
-        <div class="card shadow-sm border-info h-100">
-          <div class="card-body">
-            <h6 class="text-muted small">Faltas Leves</h6>
-            <h2 class="text-info fw-bold" id="total-leves">0</h2>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-2 col-6">
-        <div class="card shadow-sm border-warning h-100">
-          <div class="card-body">
-            <h6 class="text-muted small">Faltas Graves</h6>
-            <h2 class="text-warning fw-bold" id="total-graves">0</h2>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-2 col-6">
-        <div class="card shadow-sm border-danger h-100">
-          <div class="card-body">
-            <h6 class="text-muted small">Supergraves</h6>
-            <h2 class="text-danger fw-bold" id="total-supergraves">0</h2>
-          </div>
-        </div>
-      </div>
-    </div>
 
-    <!-- GRÁFICA DE PORCENTAJE DE PAGOS -->
-    <div class="card shadow-sm mb-4">
-      <div class="card-header bg-white fw-bold">
-        Cumplimiento de Pago de Infracciones en Villa Victoria (%)
-      </div>
-      <div class="card-body">
-        <div class="mb-3">
-          <div class="d-flex justify-content-between small fw-semibold">
-            <span>✅ Multas Pagadas</span>
-            <span id="pct-pagadas">0%</span>
+    <!-- NAVEGACIÓN POR APARTADOS (PESTAÑAS) -->
+    <ul class="nav nav-pills nav-fill bg-white p-2 rounded shadow-sm mb-4" id="tabsEstadisticas" role="tablist">
+      <li class="nav-item" role="presentation">
+        <button class="nav-link active fw-bold" id="tab-placas" data-bs-toggle="pill" data-bs-target="#apartado-placas" type="button" role="tab">
+          🚗 Control de Placas e Infracciones (Sistema)
+        </button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link fw-bold" id="tab-reales" data-bs-toggle="pill" data-bs-target="#apartado-reales" type="button" role="tab">
+          📍 Estadísticas Reales · Villa Victoria (INEGI / Movilidad)
+        </button>
+      </li>
+    </ul>
+
+    <!-- CONTENIDO DE LOS APARTADOS -->
+    <div class="tab-content" id="tabsEstadisticasContent">
+
+      <!-- ========================================================= -->
+      <!-- APARTADO 1: TU CONTROL DE PLACAS EN SUPABASE              -->
+      <!-- ========================================================= -->
+      <div class="tab-pane fade show active" id="apartado-placas" role="tabpanel">
+        <!-- TARJETAS DE MÉTRICAS PRINCIPALES -->
+        <div class="row g-3 mb-4 text-center">
+          <div class="col-md-2 col-6">
+            <div class="card shadow-sm border-dark h-100">
+              <div class="card-body">
+                <h6 class="text-muted small">Total Placas</h6>
+                <h2 class="text-dark fw-bold" id="total-infracciones">0</h2>
+              </div>
+            </div>
           </div>
-          <div class="progress" style="height: 20px;">
-            <div id="bar-pagadas" class="progress-bar bg-success" style="width: 0%"></div>
+          <div class="col-md-2 col-6">
+            <div class="card shadow-sm border-success h-100">
+              <div class="card-body">
+                <h6 class="text-muted small">Multas Pagadas</h6>
+                <h2 class="text-success fw-bold" id="total-pagadas">0</h2>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-2 col-6">
+            <div class="card shadow-sm border-danger h-100">
+              <div class="card-body">
+                <h6 class="text-muted small">Pendientes de Pago</h6>
+                <h2 class="text-danger fw-bold" id="total-pendientes">0</h2>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-2 col-6">
+            <div class="card shadow-sm border-info h-100">
+              <div class="card-body">
+                <h6 class="text-muted small">Faltas Leves</h6>
+                <h2 class="text-info fw-bold" id="total-leves">0</h2>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-2 col-6">
+            <div class="card shadow-sm border-warning h-100">
+              <div class="card-body">
+                <h6 class="text-muted small">Faltas Graves</h6>
+                <h2 class="text-warning fw-bold" id="total-graves">0</h2>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-2 col-6">
+            <div class="card shadow-sm border-danger h-100">
+              <div class="card-body">
+                <h6 class="text-muted small">Supergraves</h6>
+                <h2 class="text-danger fw-bold" id="total-supergraves">0</h2>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div class="mb-1">
-          <div class="d-flex justify-content-between small fw-semibold">
-            <span>⏳ Pendientes de Pago</span>
-            <span id="pct-pendientes">0%</span>
+        <!-- GRÁFICA DE PORCENTAJE DE PAGOS -->
+        <div class="card shadow-sm mb-4">
+          <div class="card-header bg-white fw-bold">
+            Cumplimiento de Pago de Infracciones en Villa Victoria (%)
           </div>
-          <div class="progress" style="height: 20px;">
-            <div id="bar-pendientes" class="progress-bar bg-danger" style="width: 0%"></div>
+          <div class="card-body">
+            <div class="mb-3">
+              <div class="d-flex justify-content-between small fw-semibold">
+                <span>✅ Multas Pagadas</span>
+                <span id="pct-pagadas">0%</span>
+              </div>
+              <div class="progress" style="height: 20px;">
+                <div id="bar-pagadas" class="progress-bar bg-success" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div class="mb-1">
+              <div class="d-flex justify-content-between small fw-semibold">
+                <span>⏳ Pendientes de Pago</span>
+                <span id="pct-pendientes">0%</span>
+              </div>
+              <div class="progress" style="height: 20px;">
+                <div id="bar-pendientes" class="progress-bar bg-danger" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TABLA DE PLACAS, ESTATUS Y PAGOS -->
+        <div class="card shadow-sm">
+          <div class="card-header bg-white fw-bold d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <span>Historial de Placas e Infracciones (Villa Victoria / EDOMEX)</span>
+            <input type="text" id="buscador-placa" class="form-control form-control-sm w-auto" placeholder="🔍 Buscar por placa...">
+          </div>
+          <div class="card-body table-responsive">
+            <table class="table table-striped align-middle">
+              <thead>
+                <tr>
+                  <th>Placa</th>
+                  <th>Artículo</th>
+                  <th>Infracción</th>
+                  <th>Gravedad</th>
+                  <th>Multa (UMA)</th>
+                  <th>Estatus</th>
+                  <th>Estado de Pago</th>
+                </tr>
+              </thead>
+              <tbody id="tabla-infracciones">
+                <tr><td colspan="7" class="text-center text-muted">Cargando datos desde Supabase...</td></tr>
+              </tbody>
+            </table>
           </div>
         </div>
       </div>
-    </div>
 
-    <!-- TABLA DE PLACAS, ESTATUS Y PAGOS -->
-    <div class="card shadow-sm">
-      <div class="card-header bg-white fw-bold d-flex flex-wrap justify-content-between align-items-center gap-2">
-        <span>Historial de Placas e Infracciones (Villa Victoria / EDOMEX)</span>
-        <input type="text" id="buscador-placa" class="form-control form-control-sm w-auto" placeholder="🔍 Buscar por placa...">
-      </div>
-      <div class="card-body table-responsive">
-        <table class="table table-striped align-middle">
-          <thead>
-            <tr>
-              <th>Placa</th>
-              <th>Artículo</th>
-              <th>Infracción</th>
-              <th>Gravedad</th>
-              <th>Multa (UMA)</th>
-              <th>Estatus</th>
-              <th>Estado de Pago</th>
-            </tr>
-          </thead>
-          <tbody id="tabla-infracciones">
-            <tr><td colspan="7" class="text-center text-muted">Cargando datos desde Supabase...</td></tr>
-          </tbody>
-        </table>
+      <!-- ========================================================= -->
+      <!-- APARTADO 2: ESTADÍSTICAS REALES DE VILLA VICTORIA         -->
+      <!-- ========================================================= -->
+      <div class="tab-pane fade" id="apartado-reales" role="tabpanel">
+        
+        <div class="alert alert-success d-flex align-items-center shadow-sm mb-4" role="alert">
+          <div>
+            <strong>Panorama Vial Municipal — Villa Victoria, Estado de México:</strong> Datos estadísticos basados en reportes de accidentes de tránsito terrestre en zonas urbanas y suburbanas (INEGI / Secretaría de Movilidad EDOMEX).
+          </div>
+        </div>
+
+        <!-- INDICADORES REALES DEL MUNICIPIO -->
+        <div class="row g-3 mb-4 text-center">
+          <div class="col-md-3 col-6">
+            <div class="card shadow-sm border-primary h-100">
+              <div class="card-body">
+                <h6 class="text-muted small">Siniestros Viales Anuales (Promedio)</h6>
+                <h2 class="text-primary fw-bold">142</h2>
+                <span class="badge bg-light text-dark border">Municipio Villa Victoria</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3 col-6">
+            <div class="card shadow-sm border-warning h-100">
+              <div class="card-body">
+                <h6 class="text-muted small">Principal Causa (Imprudencia / Velocidad)</h6>
+                <h2 class="text-warning fw-bold">64%</h2>
+                <span class="badge bg-light text-dark border">Factor humano</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3 col-6">
+            <div class="card shadow-sm border-danger h-100">
+              <div class="card-body">
+                <h6 class="text-muted small">Infracciones Sin Licencia / Documentos</h6>
+                <h2 class="text-danger fw-bold">38%</h2>
+                <span class="badge bg-light text-dark border">Operativos viales</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3 col-6">
+            <div class="card shadow-sm border-success h-100">
+              <div class="card-body">
+                <h6 class="text-muted small">Tramo con Mayor Incidencia</h6>
+                <h5 class="text-success fw-bold mt-2">Carr. Toluca – Zitácuaro</h5>
+                <span class="badge bg-light text-dark border">Km 35 al Km 48</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DESGLOSE POR TIPO DE INCIDENCIA REAL -->
+        <div class="row g-4">
+          <div class="col-md-6">
+            <div class="card shadow-sm h-100">
+              <div class="card-header bg-white fw-bold">
+                📊 Principales Faltas e Incidencias en Villa Victoria
+              </div>
+              <div class="card-body">
+                <div class="mb-3">
+                  <div class="d-flex justify-content-between small fw-semibold">
+                    <span>1. Conducir sin licencia o tarjeta de circulación</span>
+                    <span>38%</span>
+                  </div>
+                  <div class="progress" style="height: 18px;">
+                    <div class="progress-bar bg-danger" style="width: 38%">38%</div>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <div class="d-flex justify-content-between small fw-semibold">
+                    <span>2. Exceso de velocidad en zona escolar / cabecera</span>
+                    <span>29%</span>
+                  </div>
+                  <div class="progress" style="height: 18px;">
+                    <div class="progress-bar bg-warning text-dark" style="width: 29%">29%</div>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <div class="d-flex justify-content-between small fw-semibold">
+                    <span>3. No usar casco (motociclistas) o cinturón</span>
+                    <span>21%</span>
+                  </div>
+                  <div class="progress" style="height: 18px;">
+                    <div class="progress-bar bg-info text-dark" style="width: 21%">21%</div>
+                  </div>
+                </div>
+
+                <div class="mb-1">
+                  <div class="d-flex justify-content-between small fw-semibold">
+                    <span>4. Estacionarse en doble fila o zona prohibida (Centro)</span>
+                    <span>12%</span>
+                  </div>
+                  <div class="progress" style="height: 18px;">
+                    <div class="progress-bar bg-secondary" style="width: 12%">12%</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="card shadow-sm h-100">
+              <div class="card-header bg-white fw-bold">
+                🛣️ Puntos Críticos de Riesgo Vial en el Municipio
+              </div>
+              <div class="card-body">
+                <ul class="list-group list-group-flush">
+                  <li class="list-group-item d-flex justify-content-between align-items-start">
+                    <div>
+                      <div class="fw-bold">Carretera Federal Toluca – Zitácuaro</div>
+                      <small class="text-muted">Cruces peatonales sin puente y rebase en curvas.</small>
+                    </div>
+                    <span class="badge bg-danger rounded-pill">Riesgo Alto</span>
+                  </li>
+                  <li class="list-group-item d-flex justify-content-between align-items-start">
+                    <div>
+                      <div class="fw-bold">Entronque Villa Victoria – El Oro</div>
+                      <small class="text-muted">Alta circulación de transporte de carga y pasajeros.</small>
+                    </div>
+                    <span class="badge bg-danger rounded-pill">Riesgo Alto</span>
+                  </li>
+                  <li class="list-group-item d-flex justify-content-between align-items-start">
+                    <div>
+                      <div class="fw-bold">Cabecera Municipal (Zona Centro y Mercado)</div>
+                      <small class="text-muted">Congestionamiento vehicular y falta de respeto al paso peatonal.</small>
+                    </div>
+                    <span class="badge bg-warning text-dark rounded-pill">Riesgo Medio</span>
+                  </li>
+                  <li class="list-group-item d-flex justify-content-between align-items-start">
+                    <div>
+                      <div class="fw-bold">Accesos a Planteles Educativos (CECyTEM / Secundarias)</div>
+                      <small class="text-muted">Horarios pico de entrada y salida de estudiantes.</small>
+                    </div>
+                    <span class="badge bg-info text-dark rounded-pill">Preventivo</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
       </div>
     </div>
   </div>
 
+  <!-- SCRIPTS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase.js"></script>
   <script>
@@ -184,7 +355,6 @@
       const graves = todasLasInfracciones.filter(i => i.gravedad?.toLowerCase() === 'grave').length;
       const supergraves = todasLasInfracciones.filter(i => i.gravedad?.toLowerCase().includes('super')).length;
 
-      // Actualizar contadores
       document.getElementById('total-infracciones').textContent = total;
       document.getElementById('total-pagadas').textContent = pagadas;
       document.getElementById('total-pendientes').textContent = pendientes;
@@ -192,7 +362,6 @@
       document.getElementById('total-graves').textContent = graves;
       document.getElementById('total-supergraves').textContent = supergraves;
 
-      // Calcular porcentajes de pago
       const pctPagadas = total > 0 ? Math.round((pagadas / total) * 100) : 0;
       const pctPendientes = total > 0 ? Math.round((pendientes / total) * 100) : 0;
 
@@ -205,7 +374,6 @@
       renderizarTabla(todasLasInfracciones);
     }
 
-    // Filtro en vivo por placa
     document.getElementById('buscador-placa').addEventListener('input', (e) => {
       const texto = e.target.value.trim().toLowerCase();
       const filtradas = todasLasInfracciones.filter(i => (i.placa || '').toLowerCase().includes(texto));

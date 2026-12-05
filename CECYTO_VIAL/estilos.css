@@ -1985,3 +1985,62 @@ footer {
         font-size: 23px;
     }
 }
+
+/* ========================================================= */
+/* ADAPTABILIDAD PARA CELULARES (RESPONSIVE DESIGN)          */
+/* ========================================================= */
+@media (max-width: 768px) {
+  /* Evita que la pantalla se desborde hacia los lados */
+  html, body {
+    overflow-x: hidden !important;
+    width: 100% !important;
+  }
+
+  /* Apila el menú arriba y el contenido abajo en lugar de lado a lado */
+  body, .contenedor, .layout, .main-container, .wrapper {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  /* El menú lateral pasa a ocupar el 100% del ancho arriba */
+  aside, nav.sidebar, .sidebar, .menu-lateral {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 100% !important;
+    height: auto !important;
+    position: relative !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    padding: 10px !important;
+  }
+
+  /* Convierte los enlaces del menú en botones compactos en cuadrícula */
+  aside a, .sidebar a, .menu-lateral a {
+    width: auto !important;
+    font-size: 0.85rem !important;
+    padding: 6px 10px !important;
+    margin: 2px !important;
+  }
+
+  /* El contenido principal ocupa todo el ancho disponible sin cortarse */
+  main, .contenido, .content, .main-content, section {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    padding: 15px !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Ajusta títulos grandes e imágenes para que no se salgan */
+  h1 {
+    font-size: 1.7rem !important;
+    word-wrap: break-word !important;
+  }
+
+  img {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+}
